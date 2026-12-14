@@ -283,7 +283,7 @@
         }
 
         /* ==========================================
-           第二頁：復古魔法羊皮紙長信
+           第二頁：復古魔法羊皮紙長信 (共 8 頁/章節)
            ========================================== */
         #page-letter {
             position: absolute;
@@ -399,7 +399,7 @@
                 <p class="font-cinzel text-[11px] tracking-[0.28em] text-[#D4AF37] uppercase mb-1">Hogwarts Restricted Section</p>
                 <h2 class="text-xl font-bold magic-glow-text tracking-wider mb-2">輸入專屬通關咒語</h2>
                 
-                <!-- 【修改提示】：這裡可以改成給女友的專屬密碼提示（例如：我們的紀念日 4 碼） -->
+                <!-- 【修改提示】：這裡可以改成給女友的專屬密碼提示 -->
                 <p id="lock-hint" class="text-xs text-[#E2D4B7]/85 mb-5 leading-relaxed">
                     ✦ 只有知道我們專屬暗號的人才能開啟這封信 ✦
                 </p>
@@ -409,7 +409,7 @@
                         <input 
                             id="passcode-input" 
                             type="password" 
-                            inputmode="text"
+                            inputmode="numeric"
                             autocomplete="off"
                             placeholder="請輸入通關密碼..." 
                             class="w-full px-4 py-3 rounded-xl bg-[#070913]/90 border border-[#D4AF37]/50 text-center text-[#F3E5AB] text-lg tracking-[0.25em] placeholder-[#94A3B8]/50 focus:outline-none focus:border-[#F3E5AB] focus:shadow-[0_0_15px_rgba(212,175,55,0.35)] transition"
@@ -582,7 +582,7 @@
         </div>
 
         <!-- ========================================================
-             【第二頁：專屬羊皮紙信箋】
+             【第二頁：專屬羊皮紙信箋 (共 8 頁 / 8 張照片)】
              ======================================================== -->
         <main id="page-letter">
             <!-- 羊皮紙主信紙 -->
@@ -590,7 +590,7 @@
                 <div class="parchment-inner-border p-4 sm:p-5">
                     
                     <!-- 信件頂部：火漆印章與抬頭 -->
-                    <header class="text-center border-b border-[#996515]/30 pb-4 mb-5 relative">
+                    <header class="text-center border-b border-[#996515]/30 pb-4 mb-4 relative">
                         <!-- 火漆蠟封徽章 -->
                         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#A61C1C] to-[#5E0B0B] border-2 border-[#D4AF37] shadow-md flex items-center justify-center mx-auto mb-2">
                             <span class="font-cinzel text-xl font-bold text-[#F3E5AB]">♥</span>
@@ -600,84 +600,263 @@
                         <p class="text-xs text-[#6E4B26] mt-1">✦ 只有知道這道魔法咒語的妳才能看見 ✦</p>
                     </header>
 
-                    <!-- 分頁頁籤指示器 (方便切換第一頁回憶 / 第二頁未來期許) -->
-                    <div class="flex items-center justify-center gap-2 mb-5">
-                        <button type="button" onclick="switchChapter(1)" id="tab-btn-1" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#8B1A1A] text-[#F3E5AB] border border-[#D4AF37] shadow-sm transition">
-                            第一章：我們的回憶
-                        </button>
-                        <button type="button" onclick="switchChapter(2)" id="tab-btn-2" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">
-                            第二章：想對妳說的話
-                        </button>
+                    <!-- 8 頁切換列 -->
+                    <div class="mb-5">
+                        <div class="flex items-center justify-between text-xs font-bold text-[#5C3D1E] mb-2 px-1">
+                            <span id="page-indicator-text">第 1 / 8 頁</span>
+                            <span id="page-title-text" class="text-[#8B1A1A]">第一章：初遇與拍貼機</span>
+                        </div>
+                        <div class="grid grid-cols-8 gap-1">
+                            <button type="button" onclick="switchChapter(1)" id="tab-btn-1" class="py-1.5 rounded text-xs font-bold bg-[#8B1A1A] text-[#F3E5AB] border border-[#D4AF37] shadow-sm transition">1</button>
+                            <button type="button" onclick="switchChapter(2)" id="tab-btn-2" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">2</button>
+                            <button type="button" onclick="switchChapter(3)" id="tab-btn-3" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">3</button>
+                            <button type="button" onclick="switchChapter(4)" id="tab-btn-4" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">4</button>
+                            <button type="button" onclick="switchChapter(5)" id="tab-btn-5" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">5</button>
+                            <button type="button" onclick="switchChapter(6)" id="tab-btn-6" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">6</button>
+                            <button type="button" onclick="switchChapter(7)" id="tab-btn-7" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">7</button>
+                            <button type="button" onclick="switchChapter(8)" id="tab-btn-8" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">8</button>
+                        </div>
                     </div>
 
                     <!-- ====================================================
-                         【第一章內容區塊】包含 photo1.jpg + 第一段信件內容
+                         【第 1 頁：photo1.jpg】
                          ==================================================== -->
                     <div id="chapter-1" class="chapter-content space-y-6">
-                        
-                        <!-- 【照片區塊 1】：對應根目錄底下的 photo1.jpg (1:1 正方形) -->
                         <div class="magic-photo-frame">
                             <div class="photo-square-box">
                                 <img src="./photo1.jpg" alt="我們第一次拍貼機合照">
                             </div>
-                            
-                            <!-- 相框底部拍立得手寫小註解 -->
                             <div class="pt-2.5 text-center">
                                 <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們第一次拍貼機合照 ✦</p>
                             </div>
                         </div>
 
-                        <!-- 【想跟她說的話 1】：羊皮紙手寫信文字區 -->
                         <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
-                            <!-- 
-                                【修改提示 - 第一段內容】：
-                                請直接修改下方 <div class="handwriting-area"> 裡面的文字，寫下你想對寶貝說的話！
-                            -->
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/90">
-                                    （在這裡寫下你想對寶貝說的話... 例如：還記得我們第一次拍貼機合照那天嗎？自從遇見妳之後，我的世界就像被施了魔法一樣變得特別溫暖。）
-                                </p>
-                                <p class="mt-4 text-[#8B5A1A]/70 italic text-sm">
-                                    —— 預留空白段落，可自由增加更多行數與回憶細節 ——
+                                    （在這裡寫下第 1 頁想對寶貝說的話... 例如：還記得我們第一次拍貼機合照那天嗎？自從遇見妳之後，我的世界就像被施了魔法一樣變得特別溫暖。）
                                 </p>
                             </div>
                         </div>
 
-                        <!-- 切換到下一頁的魔法引導按鈕 -->
                         <div class="pt-2 text-center">
                             <button type="button" onclick="switchChapter(2)" class="w-full py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
-                                繼續閱讀下一頁 ➔
+                                繼續閱讀第 2 頁 ➔
                             </button>
                         </div>
                     </div>
 
                     <!-- ====================================================
-                         【第二章內容區塊】包含 photo2.jpg + 第二段信件內容
+                         【第 2 頁：photo2.jpg】
                          ==================================================== -->
                     <div id="chapter-2" class="chapter-content chapter-hidden space-y-6">
-                        
-                        <!-- 【照片區塊 2】：對應根目錄底下的 photo2.jpg (1:1 正方形) -->
                         <div class="magic-photo-frame">
                             <div class="photo-square-box">
                                 <img src="./photo2.jpg" alt="我們的合照 2">
                             </div>
-                            
+                            <div class="pt-2.5 text-center">
+                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們的合照 2 ✦</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                            <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
+                                <p>寶貝：</p>
+                                <p class="mt-2 text-[#5C3D1E]/90">
+                                    （在這裡寫下第 2 頁想對寶貝說的話...）
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="button" onclick="switchChapter(1)" class="w-1/3 py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 第 1 頁
+                            </button>
+                            <button type="button" onclick="switchChapter(3)" class="w-2/3 py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                                繼續閱讀第 3 頁 ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ====================================================
+                         【第 3 頁：photo3.jpg】
+                         ==================================================== -->
+                    <div id="chapter-3" class="chapter-content chapter-hidden space-y-6">
+                        <div class="magic-photo-frame">
+                            <div class="photo-square-box">
+                                <img src="./photo3.jpg" alt="我們的合照 3">
+                            </div>
+                            <div class="pt-2.5 text-center">
+                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們的合照 3 ✦</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                            <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
+                                <p>寶貝：</p>
+                                <p class="mt-2 text-[#5C3D1E]/90">
+                                    （在這裡寫下第 3 頁想對寶貝說的話...）
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="button" onclick="switchChapter(2)" class="w-1/3 py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 第 2 頁
+                            </button>
+                            <button type="button" onclick="switchChapter(4)" class="w-2/3 py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                                繼續閱讀第 4 頁 ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ====================================================
+                         【第 4 頁：photo4.jpg】
+                         ==================================================== -->
+                    <div id="chapter-4" class="chapter-content chapter-hidden space-y-6">
+                        <div class="magic-photo-frame">
+                            <div class="photo-square-box">
+                                <img src="./photo4.jpg" alt="我們的合照 4">
+                            </div>
+                            <div class="pt-2.5 text-center">
+                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們的合照 4 ✦</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                            <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
+                                <p>寶貝：</p>
+                                <p class="mt-2 text-[#5C3D1E]/90">
+                                    （在這裡寫下第 4 頁想對寶貝說的話...）
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="button" onclick="switchChapter(3)" class="w-1/3 py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 第 3 頁
+                            </button>
+                            <button type="button" onclick="switchChapter(5)" class="w-2/3 py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                                繼續閱讀第 5 頁 ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ====================================================
+                         【第 5 頁：photo5.jpg】
+                         ==================================================== -->
+                    <div id="chapter-5" class="chapter-content chapter-hidden space-y-6">
+                        <div class="magic-photo-frame">
+                            <div class="photo-square-box">
+                                <img src="./photo5.jpg" alt="我們的合照 5">
+                            </div>
+                            <div class="pt-2.5 text-center">
+                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們的合照 5 ✦</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                            <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
+                                <p>寶貝：</p>
+                                <p class="mt-2 text-[#5C3D1E]/90">
+                                    （在這裡寫下第 5 頁想對寶貝說的話...）
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="button" onclick="switchChapter(4)" class="w-1/3 py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 第 4 頁
+                            </button>
+                            <button type="button" onclick="switchChapter(6)" class="w-2/3 py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                                繼續閱讀第 6 頁 ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ====================================================
+                         【第 6 頁：photo6.jpg】
+                         ==================================================== -->
+                    <div id="chapter-6" class="chapter-content chapter-hidden space-y-6">
+                        <div class="magic-photo-frame">
+                            <div class="photo-square-box">
+                                <img src="./photo6.jpg" alt="我們的合照 6">
+                            </div>
+                            <div class="pt-2.5 text-center">
+                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們的合照 6 ✦</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                            <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
+                                <p>寶貝：</p>
+                                <p class="mt-2 text-[#5C3D1E]/90">
+                                    （在這裡寫下第 6 頁想對寶貝說的話...）
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="button" onclick="switchChapter(5)" class="w-1/3 py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 第 5 頁
+                            </button>
+                            <button type="button" onclick="switchChapter(7)" class="w-2/3 py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                                繼續閱讀第 7 頁 ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ====================================================
+                         【第 7 頁：photo7.jpg】
+                         ==================================================== -->
+                    <div id="chapter-7" class="chapter-content chapter-hidden space-y-6">
+                        <div class="magic-photo-frame">
+                            <div class="photo-square-box">
+                                <img src="./photo7.jpg" alt="我們的合照 7">
+                            </div>
+                            <div class="pt-2.5 text-center">
+                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們的合照 7 ✦</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                            <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
+                                <p>寶貝：</p>
+                                <p class="mt-2 text-[#5C3D1E]/90">
+                                    （在這裡寫下第 7 頁想對寶貝說的話...）
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="button" onclick="switchChapter(6)" class="w-1/3 py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 第 6 頁
+                            </button>
+                            <button type="button" onclick="switchChapter(8)" class="w-2/3 py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                                繼續閱讀第 8 頁 ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ====================================================
+                         【第 8 頁：photo8.jpg】
+                         ==================================================== -->
+                    <div id="chapter-8" class="chapter-content chapter-hidden space-y-6">
+                        <div class="magic-photo-frame">
+                            <div class="photo-square-box">
+                                <img src="./photo8.jpg" alt="我們的合照 8">
+                            </div>
                             <div class="pt-2.5 text-center">
                                 <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 未來的每一天都要一起走 ✦</p>
                             </div>
                         </div>
 
-                        <!-- 【想跟她說的話 2】：羊皮紙手寫信文字區 -->
                         <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
-                            <!-- 
-                                【修改提示 - 第二段內容】：
-                                請直接修改下方 <div class="handwriting-area"> 裡面的文字，寫下對未來的期許或深情告白！
-                            -->
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/90">
-                                    （在這裡寫下第二段你想對寶貝說的話... 例如：謝謝妳一直陪在我身邊，未來的每一個節日與平凡的日子，我都希望能牽著妳的手一起度過。）
+                                    （在這裡寫下第 8 頁想對寶貝說的話... 例如：謝謝妳一直陪在我身邊，未來的每一個節日與平凡的日子，我都希望能牽著妳的手一起度過。）
                                 </p>
                                 <p class="mt-4 text-right font-bold text-[#3B2313]">
                                     永遠愛妳的 ＿＿＿＿（你的名字）
@@ -685,10 +864,9 @@
                             </div>
                         </div>
 
-                        <!-- 返回上一頁按鈕 -->
                         <div class="pt-2 text-center">
-                            <button type="button" onclick="switchChapter(1)" class="w-full py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm tracking-widest border border-[#996515]/50 active:scale-98 transition">
-                                ⬅ 回到上一頁
+                            <button type="button" onclick="switchChapter(7)" class="w-full py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 回到第 7 頁
                             </button>
                         </div>
                     </div>
@@ -715,11 +893,9 @@
         /**
          * ==========================================================
          * 【通關密碼設定區】
-         * 目前預設密碼為：0520
-         * 直接改下方引號內的文字即可更換密碼
          * ==========================================================
          */
-        const PLAIN_PASSCODE = "0520";
+        const PLAIN_PASSCODE = "19991007";
 
         const pageLock = document.getElementById('page-lock');
         const lockCard = document.getElementById('lock-card');
@@ -901,34 +1077,44 @@
         });
 
         /**
-         * 羊皮紙內部章節切換 (第一章 / 第二章)
+         * 羊皮紙內部 8 頁切換
          */
-        function switchChapter(chapterNum) {
-            const ch1 = document.getElementById('chapter-1');
-            const ch2 = document.getElementById('chapter-2');
-            const btn1 = document.getElementById('tab-btn-1');
-            const btn2 = document.getElementById('tab-btn-2');
+        const TOTAL_CHAPTERS = 8;
+        const chapterTitles = {
+            1: '第 1 頁：初遇與拍貼機',
+            2: '第 2 頁：我們的回憶 2',
+            3: '第 3 頁：我們的回憶 3',
+            4: '第 4 頁：我們的回憶 4',
+            5: '第 5 頁：我們的回憶 5',
+            6: '第 6 頁：我們的回憶 6',
+            7: '第 7 頁：我們的回憶 7',
+            8: '第 8 頁：想對妳說的話'
+        };
 
+        function switchChapter(chapterNum) {
             const activeClasses = ['bg-[#8B1A1A]', 'text-[#F3E5AB]', 'border-[#D4AF37]', 'shadow-sm'];
             const inactiveClasses = ['bg-[#E6D5B8]', 'text-[#5C3D1E]', 'border-[#996515]/40'];
 
-            if (chapterNum === 1) {
-                ch2.classList.add('chapter-hidden');
-                ch1.classList.remove('chapter-hidden');
-                
-                btn1.classList.add(...activeClasses);
-                btn1.classList.remove(...inactiveClasses);
-                btn2.classList.add(...inactiveClasses);
-                btn2.classList.remove(...activeClasses);
-            } else {
-                ch1.classList.add('chapter-hidden');
-                ch2.classList.remove('chapter-hidden');
-                
-                btn2.classList.add(...activeClasses);
-                btn2.classList.remove(...inactiveClasses);
-                btn1.classList.add(...inactiveClasses);
-                btn1.classList.remove(...activeClasses);
+            for (let i = 1; i <= TOTAL_CHAPTERS; i++) {
+                const chEl = document.getElementById(`chapter-${i}`);
+                const btnEl = document.getElementById(`tab-btn-${i}`);
+                if (!chEl || !btnEl) continue;
+
+                if (i === chapterNum) {
+                    chEl.classList.remove('chapter-hidden');
+                    btnEl.classList.add(...activeClasses);
+                    btnEl.classList.remove(...inactiveClasses);
+                } else {
+                    chEl.classList.add('chapter-hidden');
+                    btnEl.classList.add(...inactiveClasses);
+                    btnEl.classList.remove(...activeClasses);
+                }
             }
+
+            const indicatorEl = document.getElementById('page-indicator-text');
+            const titleEl = document.getElementById('page-title-text');
+            if (indicatorEl) indicatorEl.textContent = `第 ${chapterNum} / ${TOTAL_CHAPTERS} 頁`;
+            if (titleEl) titleEl.textContent = chapterTitles[chapterNum] || `第 ${chapterNum} 頁`;
 
             pageLetter.scrollTo({ top: 0, behavior: 'smooth' });
         }
