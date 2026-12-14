@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>來自霍格華茲的專屬信件</title>
+    
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 Google Fonts: Noto Serif TC (典雅繁體襯線體) 與 Cinzel (魔法古典英文字體) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           全域與基礎設定
+           ========================================== */
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #996515;
+            --night-deep: #090A14;
+            --night-purple: #1A132F;
+            --parchment-bg: #F4E8D1;
+            --parchment-edge: #D8C29D;
+            --wax-red: #8B1A1A;
+            --wax-red-dark: #5A0E0E;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #05050A; /* 電腦版外圍深色背景 */
+            font-family: 'Noto Serif TC', serif;
+            color: #2C1E12;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* 手機直向容器 (最大寬度 430px，手機上全螢幕) */
+        #mobile-app-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            height: 100dvh; /* 適應手機瀏覽器動態高度 */
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #070913 0%, #15112B 55%, #23183D 100%);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+        }
+
+        /* ==========================================
+           第一頁：夜空、星光與霍格華茲背景動畫
+           ========================================== */
+        #page-landing {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #page-landing.fade-out {
+            opacity: 0;
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+        /* 星光閃爍動畫 */
+        .star {
+            position: absolute;
+            background-color: #FFFDF0;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 3s) infinite ease-in-out alternate;
+            opacity: 0.2;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.15; transform: scale(0.8); }
+            100% { opacity: 0.95; transform: scale(1.2); box-shadow: 0 0 6px #F3E5AB; }
+        }
+
+        /* 魔法粒子飄浮 */
+        .magic-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #F3E5AB 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp var(--float-dur, 6s) linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-120px) translateX(15px); opacity: 0; }
+        }
+
+        /* 貓頭鷹飛行進場與盤旋動畫 */
+        #owl-wrapper {
+            position: relative;
+            z-index: 15;
+            margin-top: 12vh;
+            animation: owlFlyIn 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes owlFlyIn {
+            0% {
+                transform: translate(-160px, -180px) scale(0.2) rotate(-25deg);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(40px, -30px) scale(0.75) rotate(10deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translate(-10px, 10px) scale(1.03) rotate(-3deg);
+            }
+            100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* 貓頭鷹降落後的輕微呼吸懸浮 */
+        .owl-hover {
+            animation: owlFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes owlFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* 貓頭鷹翅膀拍動動畫 */
+        .wing-left {
+            transform-origin: 85px 75px;
+            animation: flapLeft 0.55s ease-in-out 5, flapLeftSlow 2.5s ease-in-out 2.8s infinite;
+        }
+        .wing-right {
+            transform-origin: 115px 75px;
+            animation: flapRight 0.55s ease-in-out 5, flapRightSlow 2.5s ease-in-out 2.8s infinite;
+        }
+
+        @keyframes flapLeft {
+            0%, 100% { transform: rotate(0deg) scaleX(1); }
+            50% { transform: rotate(28deg) scaleX(0.85); }
+        }
+        @keyframes flapRight {
+            0%, 100% { transform: rotate(0deg) scaleX(1); }
+            50% { transform: rotate(-28deg) scaleX(0.85); }
+        }
+        @keyframes flapLeftSlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(6deg); }
+        }
+        @keyframes flapRightSlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-6deg); }
+        }
+
+        /* 提示文字與按鈕進場動畫 (等貓頭鷹飛到後出現) */
+        #landing-cta-box {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealMessage 1s ease-out 2.3s forwards;
+            z-index: 20;
+        }
+
+        @keyframes revealMessage {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 魔法燙金光暈文字 */
+        .magic-glow-text {
+            color: #F3E5AB;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.8), 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* 火漆蠟封按鈕特效 */
+        .wax-seal-btn {
+            background: radial-gradient(circle at 35% 35%, #B22222, #7A1212 70%, #4A0808 100%);
+            border: 2px solid #D4AF37;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), inset 0 2px 6px rgba(255, 200, 200, 0.35), 0 0 15px rgba(212, 175, 55, 0.45);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wax-seal-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(243, 229, 171, 0.8);
+        }
+
+        /* ==========================================
+           過場動畫：信封解封與魔法閃光
+           ========================================== */
+        #transition-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(243, 229, 171, 0.95) 0%, rgba(212, 175, 55, 0.4) 50%, rgba(9, 10, 20, 0.95) 100%);
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease;
+        }
+
+        #transition-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ==========================================
+           第二頁：復古魔法羊皮紙長信
+           ========================================== */
+        #page-letter {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px 16px 40px 16px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            pointer-events: none;
+            /* 隱藏預設捲軸但保留滑動功能 */
+            scrollbar-width: none;
+        }
+        #page-letter::-webkit-scrollbar {
+            display: none;
+        }
+
+        #page-letter.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* 羊皮紙質感卡片 */
+        .parchment-sheet {
+            background-color: var(--parchment-bg);
+            background-image: 
+                radial-gradient(ellipse at center, rgba(255, 250, 240, 0.5) 0%, rgba(216, 194, 157, 0.45) 75%, rgba(166, 134, 88, 0.75) 100%),
+                repeating-linear-gradient(0deg, rgba(139, 105, 60, 0.03) 0px, rgba(139, 105, 60, 0.03) 1px, transparent 1px, transparent 4px);
+            border: 1px solid #C5A876;
+            border-radius: 12px;
+            box-shadow: 
+                0 12px 35px rgba(0, 0, 0, 0.85),
+                inset 0 0 35px rgba(139, 101, 47, 0.45),
+                inset 0 0 8px rgba(92, 62, 24, 0.6);
+            position: relative;
+        }
+
+        /* 羊皮紙內部燙金細線框 */
+        .parchment-inner-border {
+            border: 1.5px solid rgba(153, 101, 21, 0.45);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        /* 復古魔法相框 (預留照片空間) */
+        .magic-photo-frame {
+            background: #FAF3E6;
+            padding: 10px 10px 28px 10px;
+            border: 1.5px solid #C9A654;
+            border-radius: 6px;
+            box-shadow: 0 6px 16px rgba(60, 40, 15, 0.25), inset 0 0 10px rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-placeholder-box {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(135deg, #EAE0CE 0%, #DFD1B8 100%);
+            border: 1.5px dashed #996515;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-placeholder-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 手寫信紙橫線背景 */
+        .handwriting-area {
+            background-image: linear-gradient(transparent 31px, rgba(153, 101, 21, 0.22) 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+            padding-top: 2px;
+        }
+
+        /* 頁數切換動畫 */
+        .chapter-content {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .chapter-hidden {
+            display: none;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 手機直向主容器 (最大寬度 430px 置中) -->
+    <div id="mobile-app-container">
+        
+        <!-- 動態星空與魔法粒子層 (背景共用) -->
+        <div id="starfield-layer" class="absolute inset-0 pointer-events-none z-0"></div>
+
+        <!-- ========================================================
+             【第一頁：首頁 / 貓頭鷹送信】
+             ======================================================== -->
+        <section id="page-landing">
+            
+            <!-- 頂部霍格華茲徽章與古典標題 -->
+            <div class="w-full pt-8 px-6 text-center z-10 opacity-90">
+                <p class="font-cinzel text-xs tracking-[0.28em] text-[#D4AF37] uppercase mb-1">Hogwarts Owl Post</p>
+                <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto"></div>
+            </div>
+
+            <!-- 飛翔的貓頭鷹與信封 SVG 動畫區 -->
+            <div id="owl-wrapper" class="flex flex-col items-center justify-center">
+                <div class="owl-hover relative">
+                    <!-- 貓頭鷹後方魔法月光暈 -->
+                    <div class="absolute inset-0 bg-[#F3E5AB] rounded-full blur-2xl opacity-20 scale-110"></div>
+                    
+                    <!-- 精緻雪鴞貓頭鷹 SVG 插畫 -->
+                    <svg width="210" height="190" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 drop-shadow-[0_10px_15px_rgba(0,0,0,0.8)]">
+                        <!-- 左翅膀 -->
+                        <g class="wing-left">
+                            <path d="M85 75 C45 45, 12 55, 8 85 C25 88, 42 86, 52 92 C35 96, 22 102, 18 112 C40 112, 62 104, 82 95 Z" fill="#F8F6F0" stroke="#CBD5E1" stroke-width="1.5"/>
+                            <path d="M22 83 C40 80, 58 82, 75 86 M28 98 C45 95, 62 92, 78 90" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- 右翅膀 -->
+                        <g class="wing-right">
+                            <path d="M115 75 C155 45, 188 55, 192 85 C175 88, 158 86, 148 92 C165 96, 178 102, 182 112 C160 112, 138 104, 118 95 Z" fill="#F8F6F0" stroke="#CBD5E1" stroke-width="1.5"/>
+                            <path d="M178 83 C160 80, 142 82, 125 86 M172 98 C155 95, 138 92, 122 90" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- 貓頭鷹尾羽 -->
+                        <path d="M88 118 L82 142 L100 136 L118 142 L112 118 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+
+                        <!-- 貓頭鷹身體 -->
+                        <ellipse cx="100" cy="92" rx="24" ry="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                        <!-- 胸前雪鴞斑紋 -->
+                        <path d="M88 85 Q92 88 96 85 M104 85 Q108 88 112 85 M85 96 Q90 99 95 96 M105 96 Q110 99 115 96 M92 106 Q100 110 108 106" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+
+                        <!-- 貓頭鷹頭部 -->
+                        <circle cx="100" cy="56" r="21" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                        <!-- 臉部心形輪廓 -->
+                        <path d="M83 54 C83 43, 98 44, 100 52 C102 44, 117 43, 117 54 C117 66, 105 71, 100 71 C95 71, 83 66, 83 54 Z" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+                        
+                        <!-- 琥珀色魔法大眼睛 -->
+                        <circle cx="91" cy="54" r="5.5" fill="#F59E0B" stroke="#78350F" stroke-width="1"/>
+                        <circle cx="91" cy="54" r="2.8" fill="#0F172A"/>
+                        <circle cx="89.5" cy="52.5" r="1.2" fill="#FFFFFF"/>
+
+                        <circle cx="109" cy="54" r="5.5" fill="#F59E0B" stroke="#78350F" stroke-width="1"/>
+                        <circle cx="109" cy="54" r="2.8" fill="#0F172A"/>
+                        <circle cx="107.5" cy="52.5" r="1.2" fill="#FFFFFF"/>
+
+                        <!-- 鳥喙 -->
+                        <path d="M97 58 L103 58 L100 64 Z" fill="#334155"/>
+
+                        <!-- 爪子抓著的羊皮紙信封 -->
+                        <g transform="translate(68, 118)">
+                            <!-- 信封主體 -->
+                            <rect x="0" y="0" width="64" height="42" rx="4" fill="#F4E8D1" stroke="#B48A3E" stroke-width="1.8"/>
+                            <!-- 信封折線 -->
+                            <path d="M2 2 L32 23 L62 2" stroke="#C5A059" stroke-width="1.5" fill="none"/>
+                            <path d="M2 40 L24 21 M62 40 L40 21" stroke="#D4B475" stroke-width="1.2" fill="none"/>
+                            <!-- 紅色火漆印章 -->
+                            <circle cx="32" cy="21" r="8" fill="#991B1B" stroke="#D4AF37" stroke-width="1.2"/>
+                            <text x="32" y="24.5" text-anchor="middle" fill="#F3E5AB" font-size="9" font-family="Cinzel, serif" font-weight="bold">H</text>
+                        </g>
+
+                        <!-- 貓頭鷹雙爪 -->
+                        <path d="M90 116 C88 121, 92 123, 94 119 M110 116 C112 121, 108 123, 106 119" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 中央訊息與「打開看看」按鈕區 -->
+            <div id="landing-cta-box" class="w-full px-6 flex flex-col items-center text-center mb-6">
+                <!-- 魔法提示框 -->
+                <div class="bg-[#0D0F1E]/80 backdrop-blur-md border border-[#D4AF37]/60 rounded-2xl px-6 py-5 shadow-[0_0_25px_rgba(212,175,55,0.25)] mb-6 w-full">
+                    <div class="flex items-center justify-center gap-2 mb-2">
+                        <span class="text-[#D4AF37] text-sm">✦</span>
+                        <span class="text-xs tracking-widest text-[#D4AF37]/90">特快魔法信件</span>
+                        <span class="text-[#D4AF37] text-sm">✦</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wider magic-glow-text leading-relaxed">
+                        貓頭鷹送信來了，快打開看看
+                    </h1>
+                </div>
+
+                <!-- 互動按鈕：「打開看看」 -->
+                <button id="open-letter-btn" class="wax-seal-btn px-10 py-3.5 rounded-full flex items-center justify-center gap-3 cursor-pointer group">
+                    <span class="w-6 h-6 rounded-full border border-[#F3E5AB]/70 flex items-center justify-center font-cinzel text-xs text-[#F3E5AB] font-bold bg-[#5A0E0E]">H</span>
+                    <span class="text-lg font-bold tracking-[0.15em] text-[#F3E5AB] group-hover:text-white">打開看看</span>
+                    <span class="text-[#F3E5AB] text-sm">✨</span>
+                </button>
+            </div>
+
+            <!-- 底部霍格華茲魔法城堡夜景剪影 SVG -->
+            <div class="w-full relative z-10 pointer-events-none select-none leading-none">
+                <!-- 城堡背後暖金色光暈 -->
+                <div class="w-64 h-24 bg-[#D4AF37]/15 blur-2xl rounded-full mx-auto -mb-16"></div>
+                
+                <svg viewBox="0 0 430 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
+                    <!-- 遠山與湖面倒影漸層 -->
+                    <defs>
+                        <linearGradient id="castleGrad" x1="215" y1="10" x2="215" y2="150" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#17142E"/>
+                            <stop offset="100%" stop-color="#06070E"/>
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- 遠處山脈剪影 -->
+                    <path d="M0 120 Q80 95 160 115 T320 105 T430 120 L430 150 L0 150 Z" fill="#0B0C1A"/>
+                    
+                    <!-- 霍格華茲主城堡與高塔剪影 -->
+                    <path d="M0 150 L0 132 L45 132 L55 110 L62 110 L67 75 L72 110 L82 110 L88 122 L110 122 L118 85 L123 50 L128 85 L136 122 L152 122 L158 95 L168 95 L175 40 L180 15 L185 40 L192 95 L205 95 L212 65 L218 30 L224 65 L232 100 L248 100 L255 58 L260 25 L265 58 L272 100 L290 100 L298 78 L304 55 L310 78 L318 112 L345 112 L352 88 L358 68 L364 88 L372 125 L400 125 L410 115 L430 125 L430 150 Z" fill="url(#castleGrad)"/>
+                    
+                    <!-- 城堡暖黃色窗光 (點綴魔法生氣) -->
+                    <g fill="#FDE047" opacity="0.85">
+                        <rect x="178" y="45" width="3" height="5" rx="1"/>
+                        <rect x="178" y="56" width="3" height="5" rx="1"/>
+                        <rect x="216" y="48" width="3" height="6" rx="1"/>
+                        <rect x="258" y="44" width="3" height="5" rx="1"/>
+                        <rect x="258" y="55" width="3" height="5" rx="1"/>
+                        <rect x="122" y="72" width="2.5" height="4" rx="0.5"/>
+                        <rect x="303" y="72" width="2.5" height="4" rx="0.5"/>
+                        <circle cx="165" cy="112" r="1.5"/>
+                        <circle cx="173" cy="112" r="1.5"/>
+                        <circle cx="181" cy="112" r="1.5"/>
+                        <circle cx="242" cy="114" r="1.5"/>
+                        <circle cx="250" cy="114" r="1.5"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             過場動畫遮罩 (點擊打開看看時的魔法閃光)
+             ======================================================== -->
+        <div id="transition-overlay">
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-[#8B1A1A] border-2 border-[#D4AF37] flex items-center justify-center mx-auto mb-3 shadow-[0_0_30px_#F3E5AB] animate-ping">
+                    <span class="font-cinzel text-2xl text-[#F3E5AB] font-bold">H</span>
+                </div>
+                <p class="text-[#3E2712] font-bold tracking-widest text-sm">正在解開魔法封印...</p>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             【第二頁：專屬羊皮紙信箋 (預留照片與告白文字空間)】
+             ======================================================== -->
+        <main id="page-letter">
+            <!-- 羊皮紙主信紙 -->
+            <article class="parchment-sheet p-3 sm:p-4">
+                <div class="parchment-inner-border p-4 sm:p-5">
+                    
+                    <!-- 信件頂部：火漆印章與抬頭 -->
+                    <header class="text-center border-b border-[#996515]/30 pb-4 mb-5 relative">
+                        <!-- 火漆蠟封徽章 -->
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#A61C1C] to-[#5E0B0B] border-2 border-[#D4AF37] shadow-md flex items-center justify-center mx-auto mb-2">
+                            <span class="font-cinzel text-xl font-bold text-[#F3E5AB]">H</span>
+                        </div>
+                        <p class="font-cinzel text-[11px] tracking-[0.25em] text-[#7A5218] uppercase">Private & Confidential</p>
+                        <h2 class="text-xl font-bold text-[#3B2313] mt-1 tracking-wide">致我最特別的妳</h2>
+                        <p class="text-xs text-[#6E4B26] mt-1">✦ 只有知道這道魔法咒語（網址）的妳才能看見 ✦</p>
+                    </header>
+
+                    <!-- 分頁頁籤指示器 (方便切換第一頁回憶 / 第二頁未來期許) -->
+                    <div class="flex items-center justify-center gap-2 mb-5">
+                        <button type="button" onclick="switchChapter(1)" id="tab-btn-1" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#8B1A1A] text-[#F3E5AB] border border-[#D4AF37] shadow-sm transition">
+                            第一章：我們的回憶
+                        </button>
+                        <button type="button" onclick="switchChapter(2)" id="tab-btn-2" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">
+                            第二章：想對妳說的話
+                        </button>
+                    </div>
+
+                    <!-- ====================================================
+                         【第一章內容區塊】包含 照片區塊 1 + 想跟她說的話 1
+                         ==================================================== -->
+                    <div id="chapter-1" class="chapter-content space-y-6">
+                        
+                        <!-- 【照片區塊 1】：預留合照空間 1 -->
+                        <div class="magic-photo-frame">
+                            <!-- 
+                                【給開發者的修改提示 - 照片 1】：
+                                之後要放上正式照片時，可以把下方 <div class="photo-placeholder-box"> 裡面的提示文字刪掉，
+                                直接換成：<img src="你的照片1.jpg" alt="我們的合照1">
+                                (目前點擊框框也可以直接從手機/電腦選取照片預覽效果！)
+                            -->
+                            <div class="photo-placeholder-box" onclick="triggerPhotoUpload('photo-input-1')">
+                                <img id="preview-img-1" src="" alt="合照預覽 1" class="hidden">
+                                <div id="placeholder-text-1" class="text-center p-4">
+                                    <div class="w-10 h-10 rounded-full bg-[#996515]/15 flex items-center justify-center mx-auto mb-2 text-[#8B5A19]">
+                                        📷
+                                    </div>
+                                    <p class="text-sm font-bold text-[#5C3D1E]">（此處預留放置你與女友的合照 1）</p>
+                                    <p class="text-[11px] text-[#8B5A19] mt-1">點擊此相框可臨時選取照片測試預覽</p>
+                                </div>
+                            </div>
+                            <input type="file" id="photo-input-1" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-img-1', 'placeholder-text-1')">
+                            
+                            <!-- 相框底部拍立得手寫小註解 -->
+                            <div class="pt-2.5 text-center">
+                                <!-- 【修改提示】：這裡可以寫這張照片的日期或地點 -->
+                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們最珍貴的瞬間 ✦</p>
+                            </div>
+                        </div>
+
+                        <!-- 【想跟她說的話 1】：羊皮紙手寫信文字區 -->
+                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-[#8B1A1A] tracking-widest">✎ 寫給妳的第一段話</span>
+                                <span class="text-[11px] text-[#8B5A19]">2026</span>
+                            </div>
+                            
+                            <!-- 
+                                【給開發者的修改提示 - 文字 1】：
+                                請直接修改下方 <div class="handwriting-area"> 裡面的文字，寫下你想對她說的話！
+                            -->
+                            <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
+                                <p>親愛的：</p>
+                                <p class="mt-2 text-[#5C3D1E]/90">
+                                    （在這裡寫下你想對她說的話... 例如：還記得我們第一次見面、或是這張照片背後的故事嗎？自從遇見妳之後，我的世界就像被施了魔法一樣變得特別溫暖。）
+                                </p>
+                                <p class="mt-4 text-[#8B5A1A]/70 italic text-sm">
+                                    —— 預留空白段落，可自由增加更多行數與回憶細節 ——
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 切換到下一頁的魔法引導按鈕 -->
+                        <div class="pt-2 text-center">
+                            <button type="button" onclick="switchChapter(2)" class="w-full py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                                繼續閱讀下一頁 ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ====================================================
+                         【第二章內容區塊】包含 照片區塊 2 + 想跟她說的話 2
+                         ==================================================== -->
+                    <div id="chapter-2" class="chapter-content chapter-hidden space-y-6">
+                        
+                        <!-- 【照片區塊 2】：預留合照空間 2 -->
+                        <div class="magic-photo-frame">
+                            <!-- 
+                                【給開發者的修改提示 - 照片 2】：
+                                之後要放上第二張正式照片時，可將下方替換為 <img src="你的照片2.jpg" alt="我們的合照2">
+                            -->
+                            <div class="photo-placeholder-box" onclick="triggerPhotoUpload('photo-input-2')">
+                                <img id="preview-img-2" src="" alt="合照預覽 2" class="hidden">
+                                <div id="placeholder-text-2" class="text-center p-4">
+                                    <div class="w-10 h-10 rounded-full bg-[#996515]/15 flex items-center justify-center mx-auto mb-2 text-[#8B5A19]">
+                                        ✨
+                                    </div>
+                                    <p class="text-sm font-bold text-[#5C3D1E]">（此處預留放置你與女友的合照 2）</p>
+                                    <p class="text-[11px] text-[#8B5A19] mt-1">點擊此相框可臨時選取照片測試預覽</p>
+                                </div>
+                            </div>
+                            <input type="file" id="photo-input-2" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-img-2', 'placeholder-text-2')">
+                            
+                            <div class="pt-2.5 text-center">
+                                <!-- 【修改提示】：這裡可以寫第二張照片的小標題 -->
+                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 未來的每一天都要一起走 ✦</p>
+                            </div>
+                        </div>
+
+                        <!-- 【想跟她說的話 2】：羊皮紙手寫信文字區 -->
+                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-[#8B1A1A] tracking-widest">✎ 寫給妳的第二段告白</span>
+                                <span class="text-[11px] text-[#8B5A19]">Always</span>
+                            </div>
+                            
+                            <!-- 
+                                【給開發者的修改提示 - 文字 2】：
+                                請直接修改下方 <div class="handwriting-area"> 裡面的文字，寫下對未來的期許或深情告白！
+                            -->
+                            <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
+                                <p>想跟妳說：</p>
+                                <p class="mt-2 text-[#5C3D1E]/90">
+                                    （在這裡寫下第二段你想對她說的話... 例如：謝謝妳一直陪在我身邊，未來的每一個節日與平凡的日子，我都希望能牽著妳的手一起度過。）
+                                </p>
+                                <p class="mt-4 text-right font-bold text-[#3B2313]">
+                                    永遠愛妳的 ＿＿＿＿（你的名字）
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 返回上一頁按鈕 -->
+                        <div class="pt-2 text-center">
+                            <button type="button" onclick="switchChapter(1)" class="w-full py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm tracking-widest border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 回到上一頁
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 信件底部裝飾與「重看貓頭鷹送信」按鈕 -->
+                    <footer class="mt-8 pt-4 border-t border-[#996515]/30 text-center">
+                        <p class="font-cinzel text-[10px] tracking-[0.2em] text-[#7A5218] mb-3">MISCHIEF MANAGED</p>
+                        <button type="button" id="replay-owl-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#3B2313] text-[#F3E5AB] text-xs tracking-wider border border-[#D4AF37]/60 shadow hover:bg-[#2A180D] active:scale-95 transition">
+                            <span>🦉</span>
+                            <span>重看貓頭鷹送信</span>
+                        </button>
+                    </footer>
+
+                </div>
+            </article>
+        </main>
+
+    </div>
+
+    <!-- ========================================================
+         JavaScript 互動與動畫控制邏輯
+         ======================================================== -->
+    <script>
+        /**
+         * 初始化夜空星星與魔法粒子特效
+         */
+        function initMagicSky() {
+            const starfield = document.getElementById('starfield-layer');
+            starfield.innerHTML = '';
+
+            // 產生 45 顆閃爍星辰
+            for (let i = 0; i < 45; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 75}%`;
+                star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                starfield.appendChild(star);
+            }
+
+            // 產生 18 顆上升的金色魔法光點
+            for (let i = 0; i < 18; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'magic-particle';
+                particle.style.left = `${Math.random() * 95}%`;
+                particle.style.top = `${Math.random() * 80 + 15}%`;
+                particle.style.setProperty('--float-dur', `${Math.random() * 5 + 5}s`);
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                starfield.appendChild(particle);
+            }
+        }
+
+        /**
+         * 頁面切換邏輯：從首頁(貓頭鷹送信) 過場到 第二頁(羊皮紙信箋)
+         */
+        const pageLanding = document.getElementById('page-landing');
+        const pageLetter = document.getElementById('page-letter');
+        const transitionOverlay = document.getElementById('transition-overlay');
+        const openLetterBtn = document.getElementById('open-letter-btn');
+        const replayOwlBtn = document.getElementById('replay-owl-btn');
+
+        // 點擊「打開看看」按鈕
+        openLetterBtn.addEventListener('click', () => {
+            // 1. 觸發火漆解封與魔法閃光過場
+            transitionOverlay.classList.add('active');
+            pageLanding.classList.add('fade-out');
+
+            // 2. 延遲後顯示羊皮紙信箋並淡出閃光
+            setTimeout(() => {
+                pageLetter.classList.add('visible');
+                pageLetter.scrollTop = 0; // 確保信紙從最頂部開始閱讀
+                
+                setTimeout(() => {
+                    transitionOverlay.classList.remove('active');
+                }, 350);
+            }, 650);
+        });
+
+        // 點擊「重看貓頭鷹送信」按鈕
+        replayOwlBtn.addEventListener('click', () => {
+            pageLetter.classList.remove('visible');
+            
+            setTimeout(() => {
+                pageLanding.classList.remove('fade-out');
+                
+                // 重新觸發貓頭鷹飛行進場動畫
+                const owlWrapper = document.getElementById('owl-wrapper');
+                const ctaBox = document.getElementById('landing-cta-box');
+                
+                owlWrapper.style.animation = 'none';
+                ctaBox.style.animation = 'none';
+                
+                // 強制瀏覽器重繪 (Reflow)
+                void owlWrapper.offsetWidth;
+                
+                owlWrapper.style.animation = '';
+                ctaBox.style.animation = '';
+            }, 400);
+        });
+
+        /**
+         * 羊皮紙內部章節切換 (第一章 / 第二章)
+         */
+        function switchChapter(chapterNum) {
+            const ch1 = document.getElementById('chapter-1');
+            const ch2 = document.getElementById('chapter-2');
+            const btn1 = document.getElementById('tab-btn-1');
+            const btn2 = document.getElementById('tab-btn-2');
+
+            const activeClasses = ['bg-[#8B1A1A]', 'text-[#F3E5AB]', 'border-[#D4AF37]', 'shadow-sm'];
+            const inactiveClasses = ['bg-[#E6D5B8]', 'text-[#5C3D1E]', 'border-[#996515]/40'];
+
+            if (chapterNum === 1) {
+                ch2.classList.add('chapter-hidden');
+                ch1.classList.remove('chapter-hidden');
+                
+                btn1.classList.add(...activeClasses);
+                btn1.classList.remove(...inactiveClasses);
+                btn2.classList.add(...inactiveClasses);
+                btn2.classList.remove(...activeClasses);
+            } else {
+                ch1.classList.add('chapter-hidden');
+                ch2.classList.remove('chapter-hidden');
+                
+                btn2.classList.add(...activeClasses);
+                btn2.classList.remove(...inactiveClasses);
+                btn1.classList.add(...inactiveClasses);
+                btn1.classList.remove(...activeClasses);
+            }
+
+            // 平滑捲動回信紙頂部方便閱讀
+            pageLetter.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * 臨時選取本地照片預覽功能 (方便你在放入正式照片前先測試排版效果)
+         */
+        function triggerPhotoUpload(inputId) {
+            const input = document.getElementById(inputId);
+            if (input) input.click();
+        }
+
+        function handleImagePreview(event, imgId, placeholderId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById(imgId);
+                const placeholderEl = document.getElementById(placeholderId);
+                
+                imgEl.src = e.target.result;
+                imgEl.classList.remove('hidden');
+                placeholderEl.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 網頁載入完成後啟動星空粒子
+        window.addEventListener('DOMContentLoaded', () => {
+            initMagicSky();
+        });
+    </script>
+</body>
+</html>
