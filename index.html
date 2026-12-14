@@ -342,13 +342,22 @@
         <!-- 動態星空與魔法粒子層 (背景共用) -->
         <div id="starfield-layer" class="absolute inset-0 pointer-events-none z-0"></div>
 
+        <!-- 背景音樂：Hedwig's Theme (循環播放，按下「打開看看」後自動停止) -->
+        <audio id="bgm" src="./hedwigs-theme.mp3" loop preload="auto"></audio>
+
         <!-- ========================================================
              【第一頁：首頁 / 貓頭鷹送信】
              ======================================================== -->
         <section id="page-landing">
             
-            <!-- 頂部霍格華茲徽章與古典標題 -->
-            <div class="w-full pt-8 px-6 text-center z-10 opacity-90">
+            <!-- 頂部霍格華茲徽章與古典標題 + 音樂狀態控制鈕 -->
+            <div class="w-full pt-7 px-5 text-center z-20 opacity-95 relative">
+                <div class="flex justify-end mb-2">
+                    <button id="music-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D0F1E]/85 border border-[#D4AF37]/60 text-[#F3E5AB] text-[11px] tracking-wider shadow-[0_0_12px_rgba(212,175,55,0.25)] active:scale-95 transition">
+                        <span id="music-icon">🔇</span>
+                        <span id="music-label">點擊開啟魔法音樂</span>
+                    </button>
+                </div>
                 <p class="font-cinzel text-xs tracking-[0.28em] text-[#D4AF37] uppercase mb-1">Hogwarts Owl Post</p>
                 <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto"></div>
             </div>
@@ -407,7 +416,7 @@
                             <path d="M2 40 L24 21 M62 40 L40 21" stroke="#D4B475" stroke-width="1.2" fill="none"/>
                             <!-- 紅色火漆印章 -->
                             <circle cx="32" cy="21" r="8" fill="#991B1B" stroke="#D4AF37" stroke-width="1.2"/>
-                            <text x="32" y="24.5" text-anchor="middle" fill="#F3E5AB" font-size="9" font-family="Cinzel, serif" font-weight="bold">H</text>
+                            <text x="32" y="24.5" text-anchor="middle" fill="#F3E5AB" font-size="9" font-family="Cinzel, serif" font-weight="bold">♥</text>
                         </g>
 
                         <!-- 貓頭鷹雙爪 -->
@@ -432,7 +441,7 @@
 
                 <!-- 互動按鈕：「打開看看」 -->
                 <button id="open-letter-btn" class="wax-seal-btn px-10 py-3.5 rounded-full flex items-center justify-center gap-3 cursor-pointer group">
-                    <span class="w-6 h-6 rounded-full border border-[#F3E5AB]/70 flex items-center justify-center font-cinzel text-xs text-[#F3E5AB] font-bold bg-[#5A0E0E]">H</span>
+                    <span class="w-6 h-6 rounded-full border border-[#F3E5AB]/70 flex items-center justify-center font-cinzel text-xs text-[#F3E5AB] font-bold bg-[#5A0E0E]">♥</span>
                     <span class="text-lg font-bold tracking-[0.15em] text-[#F3E5AB] group-hover:text-white">打開看看</span>
                     <span class="text-[#F3E5AB] text-sm">✨</span>
                 </button>
@@ -483,7 +492,7 @@
         <div id="transition-overlay">
             <div class="text-center">
                 <div class="w-16 h-16 rounded-full bg-[#8B1A1A] border-2 border-[#D4AF37] flex items-center justify-center mx-auto mb-3 shadow-[0_0_30px_#F3E5AB] animate-ping">
-                    <span class="font-cinzel text-2xl text-[#F3E5AB] font-bold">H</span>
+                    <span class="font-cinzel text-2xl text-[#F3E5AB] font-bold">♥</span>
                 </div>
                 <p class="text-[#3E2712] font-bold tracking-widest text-sm">正在解開魔法封印...</p>
             </div>
@@ -501,7 +510,7 @@
                     <header class="text-center border-b border-[#996515]/30 pb-4 mb-5 relative">
                         <!-- 火漆蠟封徽章 -->
                         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#A61C1C] to-[#5E0B0B] border-2 border-[#D4AF37] shadow-md flex items-center justify-center mx-auto mb-2">
-                            <span class="font-cinzel text-xl font-bold text-[#F3E5AB]">H</span>
+                            <span class="font-cinzel text-xl font-bold text-[#F3E5AB]">♥</span>
                         </div>
                         <p class="font-cinzel text-[11px] tracking-[0.25em] text-[#7A5218] uppercase">Private & Confidential</p>
                         <h2 class="text-xl font-bold text-[#3B2313] mt-1 tracking-wide">致我最特別的妳</h2>
@@ -692,6 +701,67 @@
         }
 
         /**
+         * 背景音樂控制邏輯 (Hedwig's Theme 循環播放，按下「打開看看」停止)
+         */
+        const bgm = document.getElementById('bgm');
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const musicLabel = document.getElementById('music-label');
+        let isLetterOpened = false;
+        let userManuallyPaused = false;
+
+        function updateMusicUI(isPlaying) {
+            if (isPlaying) {
+                musicIcon.textContent = '🎵';
+                musicLabel.textContent = '魔法音樂播放中';
+            } else {
+                musicIcon.textContent = '🔇';
+                musicLabel.textContent = '點擊開啟魔法音樂';
+            }
+        }
+
+        function tryPlayBgm() {
+            if (isLetterOpened || userManuallyPaused || !bgm) return;
+            bgm.loop = true;
+            bgm.play().then(() => {
+                updateMusicUI(true);
+            }).catch(() => {
+                // iOS Safari 預設阻擋未互動前的自動播放，等待使用者首次輕觸螢幕
+                updateMusicUI(false);
+            });
+        }
+
+        function stopBgmCompletely() {
+            if (!bgm) return;
+            bgm.pause();
+            bgm.currentTime = 0;
+            updateMusicUI(false);
+        }
+
+        // 右上角音樂開關按鈕點擊
+        musicToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isLetterOpened) return;
+            if (bgm.paused) {
+                userManuallyPaused = false;
+                tryPlayBgm();
+            } else {
+                userManuallyPaused = true;
+                bgm.pause();
+                updateMusicUI(false);
+            }
+        });
+
+        // 若自動播放被手機瀏覽器阻擋，只要輕觸首頁任一處即啟動循環播放
+        function handleFirstInteraction(e) {
+            if (isLetterOpened || userManuallyPaused) return;
+            if (e.target && e.target.closest('#open-letter-btn')) return;
+            tryPlayBgm();
+        }
+        document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+        document.addEventListener('click', handleFirstInteraction);
+
+        /**
          * 頁面切換邏輯：從首頁(貓頭鷹送信) 過場到 第二頁(羊皮紙信箋)
          */
         const pageLanding = document.getElementById('page-landing');
@@ -700,8 +770,11 @@
         const openLetterBtn = document.getElementById('open-letter-btn');
         const replayOwlBtn = document.getElementById('replay-owl-btn');
 
-        // 點擊「打開看看」按鈕
+        // 點擊「打開看看」按鈕 -> 停止循環音樂並進入第二頁
         openLetterBtn.addEventListener('click', () => {
+            isLetterOpened = true;
+            stopBgmCompletely();
+
             // 1. 觸發火漆解封與魔法閃光過場
             transitionOverlay.classList.add('active');
             pageLanding.classList.add('fade-out');
@@ -717,11 +790,13 @@
             }, 650);
         });
 
-        // 點擊「重看貓頭鷹送信」按鈕
+        // 點擊「重看貓頭鷹送信」按鈕 -> 回到首頁並重新開始循環音樂
         replayOwlBtn.addEventListener('click', () => {
             pageLetter.classList.remove('visible');
             
             setTimeout(() => {
+                isLetterOpened = false;
+                userManuallyPaused = false;
                 pageLanding.classList.remove('fade-out');
                 
                 // 重新觸發貓頭鷹飛行進場動畫
@@ -736,6 +811,9 @@
                 
                 owlWrapper.style.animation = '';
                 ctaBox.style.animation = '';
+
+                // 重新循環播放首頁音樂
+                tryPlayBgm();
             }, 400);
         });
 
@@ -797,9 +875,10 @@
             reader.readAsDataURL(file);
         }
 
-        // 網頁載入完成後啟動星空粒子
+        // 網頁載入完成後啟動星空粒子並嘗試播放首頁背景音樂
         window.addEventListener('DOMContentLoaded', () => {
             initMagicSky();
+            tryPlayBgm();
         });
     </script>
 </body>
