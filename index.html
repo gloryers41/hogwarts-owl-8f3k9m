@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
     <title>來自霍格華茲的專屬信件</title>
     
     <!-- 引入 Tailwind CSS -->
@@ -64,6 +65,38 @@
         }
 
         /* ==========================================
+           第零頁：魔法通關密碼鎖屏
+           ========================================== */
+        #page-lock {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            z-index: 40;
+            background: radial-gradient(circle at 50% 35%, rgba(35, 24, 61, 0.92) 0%, rgba(7, 9, 19, 0.98) 100%);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        #page-lock.unlocked {
+            opacity: 0;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .shake-error {
+            animation: shakeError 0.4s ease-in-out;
+        }
+
+        /* ==========================================
            第一頁：夜空、星光與霍格華茲背景動畫
            ========================================== */
         #page-landing {
@@ -74,7 +107,14 @@
             justify-content: space-between;
             align-items: center;
             z-index: 20;
+            opacity: 0;
+            pointer-events: none;
             transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #page-landing.active {
+            opacity: 1;
+            pointer-events: auto;
         }
 
         #page-landing.fade-out {
@@ -115,11 +155,15 @@
             100% { transform: translateY(-120px) translateX(15px); opacity: 0; }
         }
 
-        /* 貓頭鷹飛行進場與盤旋動畫 */
+        /* 貓頭鷹飛行進場與盤旋動畫 (解鎖後才啟動) */
         #owl-wrapper {
             position: relative;
             z-index: 15;
-            margin-top: 12vh;
+            margin-top: 10vh;
+            opacity: 0;
+        }
+
+        #page-landing.active #owl-wrapper {
             animation: owlFlyIn 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
@@ -182,8 +226,11 @@
         #landing-cta-box {
             opacity: 0;
             transform: translateY(20px);
-            animation: revealMessage 1s ease-out 2.3s forwards;
             z-index: 20;
+        }
+
+        #page-landing.active #landing-cta-box {
+            animation: revealMessage 1s ease-out 2.3s forwards;
         }
 
         @keyframes revealMessage {
@@ -249,7 +296,6 @@
             transform: translateY(30px);
             transition: opacity 0.9s ease, transform 0.9s ease;
             pointer-events: none;
-            /* 隱藏預設捲軸但保留滑動功能 */
             scrollbar-width: none;
         }
         #page-letter::-webkit-scrollbar {
@@ -344,6 +390,48 @@
 
         <!-- 背景音樂：Hedwig's Theme (循環播放，按下「打開看看」後自動停止) -->
         <audio id="bgm" src="./hedwigs-theme.mp3" loop preload="auto"></audio>
+
+        <!-- ========================================================
+             【第零頁：魔法通關密碼鎖屏】
+             ======================================================== -->
+        <section id="page-lock">
+            <div id="lock-card" class="w-full bg-[#0D0F1E]/90 backdrop-blur-md border border-[#D4AF37]/60 rounded-2xl p-6 text-center shadow-[0_0_35px_rgba(212,175,55,0.25)]">
+                <!-- 魔法火漆鎖頭徽章 -->
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#A61C1C] to-[#5E0B0B] border-2 border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.45)] flex items-center justify-center mx-auto mb-4">
+                    <span class="font-cinzel text-2xl font-bold text-[#F3E5AB]">♥</span>
+                </div>
+
+                <p class="font-cinzel text-[11px] tracking-[0.28em] text-[#D4AF37] uppercase mb-1">Hogwarts Restricted Section</p>
+                <h2 class="text-xl font-bold magic-glow-text tracking-wider mb-2">輸入專屬通關咒語</h2>
+                
+                <!-- 【修改提示】：這裡可以改成給女友的專屬密碼提示（例如：我們的紀念日 4 碼） -->
+                <p id="lock-hint" class="text-xs text-[#E2D4B7]/85 mb-5 leading-relaxed">
+                    ✦ 只有知道我們專屬暗號的人才能開啟這封信 ✦
+                </p>
+
+                <form id="lock-form" class="space-y-4">
+                    <div class="relative">
+                        <input 
+                            id="passcode-input" 
+                            type="password" 
+                            inputmode="text"
+                            autocomplete="off"
+                            placeholder="請輸入通關密碼..." 
+                            class="w-full px-4 py-3 rounded-xl bg-[#070913]/90 border border-[#D4AF37]/50 text-center text-[#F3E5AB] text-lg tracking-[0.25em] placeholder-[#94A3B8]/50 focus:outline-none focus:border-[#F3E5AB] focus:shadow-[0_0_15px_rgba(212,175,55,0.35)] transition"
+                        />
+                    </div>
+
+                    <p id="lock-error-msg" class="text-xs text-[#FCA5A5] hidden">
+                        ⚠️ 咒語不對喔，再想一下我們的專屬密碼！
+                    </p>
+
+                    <button type="submit" class="wax-seal-btn w-full py-3.5 rounded-full flex items-center justify-center gap-2 cursor-pointer">
+                        <span class="text-base font-bold tracking-[0.18em] text-[#F3E5AB]">施法解鎖</span>
+                        <span class="text-[#F3E5AB] text-sm">🪄</span>
+                    </button>
+                </form>
+            </div>
+        </section>
 
         <!-- ========================================================
              【第一頁：首頁 / 貓頭鷹送信】
@@ -534,12 +622,6 @@
                         
                         <!-- 【照片區塊 1】：預留合照空間 1 -->
                         <div class="magic-photo-frame">
-                            <!-- 
-                                【給開發者的修改提示 - 照片 1】：
-                                之後要放上正式照片時，可以把下方 <div class="photo-placeholder-box"> 裡面的提示文字刪掉，
-                                直接換成：<img src="你的照片1.jpg" alt="我們的合照1">
-                                (目前點擊框框也可以直接從手機/電腦選取照片預覽效果！)
-                            -->
                             <div class="photo-placeholder-box" onclick="triggerPhotoUpload('photo-input-1')">
                                 <img id="preview-img-1" src="" alt="合照預覽 1" class="hidden">
                                 <div id="placeholder-text-1" class="text-center p-4">
@@ -554,7 +636,6 @@
                             
                             <!-- 相框底部拍立得手寫小註解 -->
                             <div class="pt-2.5 text-center">
-                                <!-- 【修改提示】：這裡可以寫這張照片的日期或地點 -->
                                 <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們最珍貴的瞬間 ✦</p>
                             </div>
                         </div>
@@ -566,10 +647,6 @@
                                 <span class="text-[11px] text-[#8B5A19]">2026</span>
                             </div>
                             
-                            <!-- 
-                                【給開發者的修改提示 - 文字 1】：
-                                請直接修改下方 <div class="handwriting-area"> 裡面的文字，寫下你想對她說的話！
-                            -->
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>親愛的：</p>
                                 <p class="mt-2 text-[#5C3D1E]/90">
@@ -596,10 +673,6 @@
                         
                         <!-- 【照片區塊 2】：預留合照空間 2 -->
                         <div class="magic-photo-frame">
-                            <!-- 
-                                【給開發者的修改提示 - 照片 2】：
-                                之後要放上第二張正式照片時，可將下方替換為 <img src="你的照片2.jpg" alt="我們的合照2">
-                            -->
                             <div class="photo-placeholder-box" onclick="triggerPhotoUpload('photo-input-2')">
                                 <img id="preview-img-2" src="" alt="合照預覽 2" class="hidden">
                                 <div id="placeholder-text-2" class="text-center p-4">
@@ -613,7 +686,6 @@
                             <input type="file" id="photo-input-2" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-img-2', 'placeholder-text-2')">
                             
                             <div class="pt-2.5 text-center">
-                                <!-- 【修改提示】：這裡可以寫第二張照片的小標題 -->
                                 <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 未來的每一天都要一起走 ✦</p>
                             </div>
                         </div>
@@ -625,10 +697,6 @@
                                 <span class="text-[11px] text-[#8B5A19]">Always</span>
                             </div>
                             
-                            <!-- 
-                                【給開發者的修改提示 - 文字 2】：
-                                請直接修改下方 <div class="handwriting-area"> 裡面的文字，寫下對未來的期許或深情告白！
-                            -->
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>想跟妳說：</p>
                                 <p class="mt-2 text-[#5C3D1E]/90">
@@ -667,6 +735,47 @@
          JavaScript 互動與動畫控制邏輯
          ======================================================== -->
     <script>
+        /**
+         * ==========================================================
+         * 【通關密碼設定區】
+         * 目前預設密碼為：0520
+         * 若你想改成自己的密碼（例如交往紀念日 1024 或英文暗號），
+         * 可以把下方 EXPECTED_HASH 清空並直接把 PLAIN_PASSCODE 改成你的密碼！
+         * ==========================================================
+         */
+        const PLAIN_PASSCODE = "0520"; // <--- 直接改這裡的引號內容即可更換密碼！
+
+        const pageLock = document.getElementById('page-lock');
+        const lockCard = document.getElementById('lock-card');
+        const lockForm = document.getElementById('lock-form');
+        const passcodeInput = document.getElementById('passcode-input');
+        const lockErrorMsg = document.getElementById('lock-error-msg');
+        let isUnlocked = false;
+
+        lockForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = passcodeInput.value.trim();
+
+            if (entered === PLAIN_PASSCODE) {
+                isUnlocked = true;
+                lockErrorMsg.classList.add('hidden');
+                pageLock.classList.add('unlocked');
+
+                // 解鎖後啟動第一頁貓頭鷹動畫與音樂
+                setTimeout(() => {
+                    pageLanding.classList.add('active');
+                    tryPlayBgm();
+                }, 250);
+            } else {
+                lockErrorMsg.classList.remove('hidden');
+                lockCard.classList.remove('shake-error');
+                void lockCard.offsetWidth;
+                lockCard.classList.add('shake-error');
+                passcodeInput.value = '';
+                passcodeInput.focus();
+            }
+        });
+
         /**
          * 初始化夜空星星與魔法粒子特效
          */
@@ -721,12 +830,11 @@
         }
 
         function tryPlayBgm() {
-            if (isLetterOpened || userManuallyPaused || !bgm) return;
+            if (!isUnlocked || isLetterOpened || userManuallyPaused || !bgm) return;
             bgm.loop = true;
             bgm.play().then(() => {
                 updateMusicUI(true);
             }).catch(() => {
-                // iOS Safari 預設阻擋未互動前的自動播放，等待使用者首次輕觸螢幕
                 updateMusicUI(false);
             });
         }
@@ -741,7 +849,7 @@
         // 右上角音樂開關按鈕點擊
         musicToggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (isLetterOpened) return;
+            if (!isUnlocked || isLetterOpened) return;
             if (bgm.paused) {
                 userManuallyPaused = false;
                 tryPlayBgm();
@@ -752,9 +860,9 @@
             }
         });
 
-        // 若自動播放被手機瀏覽器阻擋，只要輕觸首頁任一處即啟動循環播放
+        // 若自動播放被阻擋，輕觸首頁任一處即啟動循環播放
         function handleFirstInteraction(e) {
-            if (isLetterOpened || userManuallyPaused) return;
+            if (!isUnlocked || isLetterOpened || userManuallyPaused) return;
             if (e.target && e.target.closest('#open-letter-btn')) return;
             tryPlayBgm();
         }
@@ -782,7 +890,7 @@
             // 2. 延遲後顯示羊皮紙信箋並淡出閃光
             setTimeout(() => {
                 pageLetter.classList.add('visible');
-                pageLetter.scrollTop = 0; // 確保信紙從最頂部開始閱讀
+                pageLetter.scrollTop = 0;
                 
                 setTimeout(() => {
                     transitionOverlay.classList.remove('active');
@@ -806,7 +914,6 @@
                 owlWrapper.style.animation = 'none';
                 ctaBox.style.animation = 'none';
                 
-                // 強制瀏覽器重繪 (Reflow)
                 void owlWrapper.offsetWidth;
                 
                 owlWrapper.style.animation = '';
@@ -847,12 +954,11 @@
                 btn1.classList.remove(...activeClasses);
             }
 
-            // 平滑捲動回信紙頂部方便閱讀
             pageLetter.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         /**
-         * 臨時選取本地照片預覽功能 (方便你在放入正式照片前先測試排版效果)
+         * 臨時選取本地照片預覽功能
          */
         function triggerPhotoUpload(inputId) {
             const input = document.getElementById(inputId);
@@ -875,10 +981,9 @@
             reader.readAsDataURL(file);
         }
 
-        // 網頁載入完成後啟動星空粒子並嘗試播放首頁背景音樂
+        // 網頁載入完成後啟動星空粒子
         window.addEventListener('DOMContentLoaded', () => {
             initMagicSky();
-            tryPlayBgm();
         });
     </script>
 </body>
