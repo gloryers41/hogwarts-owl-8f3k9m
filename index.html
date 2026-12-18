@@ -28,6 +28,7 @@
             --parchment-edge: #D8C29D;
             --wax-red: #8B1A1A;
             --wax-red-dark: #5A0E0E;
+            --holly-green: #1F5C3A;
         }
 
         * {
@@ -459,14 +460,68 @@
             position: relative;
         }
 
-        /* 復古魔法相框 (1:1 正方形相框，自動適應任意解析度正方形照片) */
+        /* 聖誕 + 魔法四角裝飾徽章 */
+        .corner-ornament {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.92;
+        }
+        .corner-tl { top: -8px; left: -8px; }
+        .corner-tr { top: -8px; right: -8px; transform: scaleX(-1); }
+        .corner-bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+        .corner-br { bottom: -8px; right: -8px; transform: scale(-1); }
+
+        /* 頁首聖誕花環與魔法徽章分隔線 */
+        .festive-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .festive-divider-line {
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, transparent, rgba(153, 101, 21, 0.55), transparent);
+        }
+
+        /* 復古魔法相框 (1:1 正方形相框) */
         .magic-photo-frame {
             background: #FAF3E6;
-            padding: 10px 10px 26px 10px;
+            padding: 10px 10px 24px 10px;
             border: 1.5px solid #C9A654;
             border-radius: 6px;
             box-shadow: 0 6px 16px rgba(60, 40, 15, 0.25), inset 0 0 10px rgba(212, 175, 55, 0.2);
-            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        /* 照片上方聖誕彩燈串裝飾 */
+        .fairy-lights {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 6px;
+            margin-bottom: -4px;
+            position: relative;
+            z-index: 4;
+        }
+        .fairy-bulb {
+            width: 8px;
+            height: 11px;
+            border-radius: 50% 50% 45% 45%;
+            animation: bulbGlow 2.2s ease-in-out infinite alternate;
+        }
+        .bulb-red { background: #C82333; box-shadow: 0 0 8px rgba(200, 35, 51, 0.75); }
+        .bulb-gold { background: #E5B93C; box-shadow: 0 0 8px rgba(229, 185, 60, 0.8); animation-delay: 0.4s; }
+        .bulb-green { background: #1E7E4B; box-shadow: 0 0 8px rgba(30, 126, 75, 0.75); animation-delay: 0.8s; }
+        .bulb-ice { background: #93C5FD; box-shadow: 0 0 8px rgba(147, 197, 253, 0.75); animation-delay: 1.2s; }
+
+        @keyframes bulbGlow {
+            0% { opacity: 0.55; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.12); }
         }
 
         .photo-square-box {
@@ -492,6 +547,27 @@
             background-size: 100% 32px;
             line-height: 32px;
             padding-top: 2px;
+        }
+
+        /* 第 4 頁多比專屬裝飾卡片 */
+        .dobby-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(250, 242, 225, 0.92) 0%, rgba(235, 218, 188, 0.92) 100%);
+            border: 1.5px dashed #996515;
+            border-radius: 10px;
+            padding: 8px 12px;
+            box-shadow: 0 3px 10px rgba(92, 62, 24, 0.14);
+        }
+
+        @keyframes dobbyFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-4px) rotate(1.5deg); }
+        }
+        .dobby-svg-anim {
+            animation: dobbyFloat 3.2s ease-in-out infinite;
+            flex-shrink: 0;
         }
 
         /* 頁數切換動畫 */
@@ -569,7 +645,7 @@
                         <span id="music-label">點擊開啟魔法音樂</span>
                     </button>
                 </div>
-                <p class="font-cinzel text-xs tracking-[0.28em] text-[#D4AF37] uppercase mb-1">Hogwarts Owl Post</p>
+                <p class="font-cinzel text-xs tracking-[0.28em] text-[#D4AF37] uppercase mb-1">Hogwarts Owl Post · Winter</p>
                 <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto"></div>
             </div>
 
@@ -579,7 +655,7 @@
                     <!-- 貓頭鷹後方魔法月光暈 -->
                     <div class="absolute inset-0 bg-[#F3E5AB] rounded-full blur-2xl opacity-20 scale-110"></div>
                     
-                    <!-- 精緻雪鴞貓頭鷹 SVG 插畫 -->
+                    <!-- 精緻雪鴞貓頭鷹 SVG 插畫 (戴著聖誕帽) -->
                     <svg width="210" height="190" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 drop-shadow-[0_10px_15px_rgba(0,0,0,0.8)]">
                         <!-- 左翅膀 -->
                         <g class="wing-left">
@@ -618,6 +694,11 @@
                         <!-- 鳥喙 -->
                         <path d="M97 58 L103 58 L100 64 Z" fill="#334155"/>
 
+                        <!-- 聖誕小帽 -->
+                        <path d="M81 43 Q102 12 135 28 Q116 32 119 43 Z" fill="#B91C1C" stroke="#D4AF37" stroke-width="1.2"/>
+                        <rect x="79" y="39" width="42" height="7" rx="3.5" fill="#FFFDF7" stroke="#CBD5E1" stroke-width="1"/>
+                        <circle cx="136" cy="28" r="5" fill="#FFFDF7" stroke="#D4AF37" stroke-width="1"/>
+
                         <!-- 爪子抓著的羊皮紙信封 -->
                         <g transform="translate(68, 118)">
                             <!-- 信封主體 -->
@@ -641,9 +722,9 @@
                 <!-- 魔法提示框 -->
                 <div class="bg-[#0D0F1E]/80 backdrop-blur-md border border-[#D4AF37]/60 rounded-2xl px-6 py-5 shadow-[0_0_25px_rgba(212,175,55,0.25)] mb-6 w-full">
                     <div class="flex items-center justify-center gap-2 mb-2">
-                        <span class="text-[#D4AF37] text-sm">✦</span>
-                        <span class="text-xs tracking-widest text-[#D4AF37]/90">特快魔法信件</span>
-                        <span class="text-[#D4AF37] text-sm">✦</span>
+                        <span class="text-[#D4AF37] text-sm">🎄</span>
+                        <span class="text-xs tracking-widest text-[#D4AF37]/90">冬日特快魔法信件</span>
+                        <span class="text-[#D4AF37] text-sm">✨</span>
                     </div>
                     <h1 class="text-xl sm:text-2xl font-bold tracking-wider magic-glow-text leading-relaxed">
                         貓頭鷹送信來了，快打開看看
@@ -664,21 +745,14 @@
                 <div class="w-64 h-24 bg-[#D4AF37]/15 blur-2xl rounded-full mx-auto -mb-16"></div>
                 
                 <svg viewBox="0 0 430 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
-                    <!-- 遠山與湖面倒影漸層 -->
                     <defs>
                         <linearGradient id="castleGrad" x1="215" y1="10" x2="215" y2="150" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="#17142E"/>
                             <stop offset="100%" stop-color="#06070E"/>
                         </linearGradient>
                     </defs>
-                    
-                    <!-- 遠處山脈剪影 -->
                     <path d="M0 120 Q80 95 160 115 T320 105 T430 120 L430 150 L0 150 Z" fill="#0B0C1A"/>
-                    
-                    <!-- 霍格華茲主城堡與高塔剪影 -->
                     <path d="M0 150 L0 132 L45 132 L55 110 L62 110 L67 75 L72 110 L82 110 L88 122 L110 122 L118 85 L123 50 L128 85 L136 122 L152 122 L158 95 L168 95 L175 40 L180 15 L185 40 L192 95 L205 95 L212 65 L218 30 L224 65 L232 100 L248 100 L255 58 L260 25 L265 58 L272 100 L290 100 L298 78 L304 55 L310 78 L318 112 L345 112 L352 88 L358 68 L364 88 L372 125 L400 125 L410 115 L430 125 L430 150 Z" fill="url(#castleGrad)"/>
-                    
-                    <!-- 城堡暖黃色窗光 (點綴魔法生氣) -->
                     <g fill="#FDE047" opacity="0.85">
                         <rect x="178" y="45" width="3" height="5" rx="1"/>
                         <rect x="178" y="56" width="3" height="5" rx="1"/>
@@ -715,22 +789,18 @@
         <div id="closing-overlay">
             <div class="envelope-stage">
                 <div class="envelope-body">
-                    <!-- 縮回信封的羊皮信紙 -->
                     <div class="envelope-letter-slip">
                         <span>致我最特別的妳 ♥</span>
                     </div>
-                    <!-- 信封左右與底部摺邊 SVG -->
                     <svg class="envelope-pocket" viewBox="0 0 240 156" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M0 0 L108 82 L0 156 Z" fill="#E6D2AE" stroke="#B48A3E" stroke-width="1.2"/>
                         <path d="M240 0 L132 82 L240 156 Z" fill="#E6D2AE" stroke="#B48A3E" stroke-width="1.2"/>
                         <path d="M0 156 L120 72 L240 156 Z" fill="#EFE1C6" stroke="#B48A3E" stroke-width="1.5"/>
                     </svg>
                 </div>
-                <!-- 信封上蓋 SVG -->
                 <svg class="envelope-flap" viewBox="0 0 240 92" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M2 2 L120 88 L238 2 Z" fill="#F4E8D1" stroke="#B48A3E" stroke-width="1.8"/>
                 </svg>
-                <!-- 火漆印章 -->
                 <div class="envelope-wax-seal">
                     <span class="font-cinzel text-lg font-bold text-[#F3E5AB]">♥</span>
                 </div>
@@ -738,7 +808,7 @@
 
             <div class="closing-text-box text-center">
                 <p class="text-lg font-bold magic-glow-text tracking-widest mb-1.5">信件已重新封印</p>
-                <p id="closing-sub-msg" class="text-xs text-[#E2D4B7]/85 tracking-wider">願這份心意永遠陪伴著妳 ✨</p>
+                <p id="closing-sub-msg" class="text-xs text-[#E2D4B7]/85 tracking-wider">聖誕快樂，願這份心意永遠陪伴著妳 ✨</p>
             </div>
         </div>
 
@@ -746,24 +816,53 @@
              【第二頁：專屬羊皮紙信箋 (共 8 頁 / 8 張照片)】
              ======================================================== -->
         <main id="page-letter">
-            <!-- 羊皮紙主信紙 -->
             <article class="parchment-sheet p-3 sm:p-4">
                 <div class="parchment-inner-border p-4 sm:p-5">
+
+                    <!-- 四角聖誕冬青＋魔法星芒裝飾 SVG -->
+                    <svg class="corner-ornament corner-tl" viewBox="0 0 36 36" fill="none">
+                        <path d="M3 18 C3 8, 12 4, 22 6 C16 12, 13 18, 3 18 Z" fill="#1F5C3A" stroke="#143D26" stroke-width="1"/>
+                        <path d="M18 3 C8 3, 4 12, 6 22 C12 16, 18 13, 18 3 Z" fill="#2A7A4E" stroke="#143D26" stroke-width="1"/>
+                        <circle cx="9" cy="9" r="3.6" fill="#A61C1C" stroke="#D4AF37" stroke-width="0.8"/>
+                        <circle cx="14" cy="7" r="2.2" fill="#C82333"/>
+                        <circle cx="7" cy="14" r="2.2" fill="#C82333"/>
+                    </svg>
+                    <svg class="corner-ornament corner-tr" viewBox="0 0 36 36" fill="none">
+                        <path d="M3 18 C3 8, 12 4, 22 6 C16 12, 13 18, 3 18 Z" fill="#1F5C3A" stroke="#143D26" stroke-width="1"/>
+                        <path d="M18 3 C8 3, 4 12, 6 22 C12 16, 18 13, 18 3 Z" fill="#2A7A4E" stroke="#143D26" stroke-width="1"/>
+                        <circle cx="9" cy="9" r="3.6" fill="#A61C1C" stroke="#D4AF37" stroke-width="0.8"/>
+                    </svg>
+                    <svg class="corner-ornament corner-bl" viewBox="0 0 36 36" fill="none">
+                        <path d="M3 18 C3 8, 12 4, 22 6 C16 12, 13 18, 3 18 Z" fill="#1F5C3A" stroke="#143D26" stroke-width="1"/>
+                        <path d="M18 3 C8 3, 4 12, 6 22 C12 16, 18 13, 18 3 Z" fill="#2A7A4E" stroke="#143D26" stroke-width="1"/>
+                        <circle cx="9" cy="9" r="3.6" fill="#A61C1C" stroke="#D4AF37" stroke-width="0.8"/>
+                    </svg>
+                    <svg class="corner-ornament corner-br" viewBox="0 0 36 36" fill="none">
+                        <path d="M3 18 C3 8, 12 4, 22 6 C16 12, 13 18, 3 18 Z" fill="#1F5C3A" stroke="#143D26" stroke-width="1"/>
+                        <path d="M18 3 C8 3, 4 12, 6 22 C12 16, 18 13, 18 3 Z" fill="#2A7A4E" stroke="#143D26" stroke-width="1"/>
+                        <circle cx="9" cy="9" r="3.6" fill="#A61C1C" stroke="#D4AF37" stroke-width="0.8"/>
+                    </svg>
                     
                     <!-- 信件頂部：火漆印章與抬頭 -->
                     <header class="text-center border-b border-[#996515]/30 pb-4 mb-4 relative">
-                        <!-- 火漆蠟封徽章 -->
                         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#A61C1C] to-[#5E0B0B] border-2 border-[#D4AF37] shadow-md flex items-center justify-center mx-auto mb-2">
                             <span class="font-cinzel text-xl font-bold text-[#F3E5AB]">♥</span>
                         </div>
-                        <p class="font-cinzel text-[11px] tracking-[0.25em] text-[#7A5218] uppercase">Private & Confidential</p>
+                        <p class="font-cinzel text-[11px] tracking-[0.25em] text-[#7A5218] uppercase">Private &amp; Confidential</p>
                         <h2 class="text-xl font-bold text-[#3B2313] mt-1 tracking-wide">致我最特別的妳</h2>
-                        <p class="text-xs text-[#6E4B26] mt-1">✦ 只有知道魔法咒語的妳才能看見 ✦</p>
+                        <div class="festive-divider">
+                            <span class="festive-divider-line"></span>
+                            <span class="text-xs text-[#8B1A1A]">🎄</span>
+                            <span class="text-[11px] text-[#6E4B26]">✦ 只有知道魔法咒語的妳才能看見 ✦</span>
+                            <span class="text-xs text-[#1F5C3A]">⚡</span>
+                            <span class="festive-divider-line"></span>
+                        </div>
                     </header>
 
                     <!-- 8 頁切換列 -->
                     <div class="mb-5">
-                        <div class="flex items-center justify-end text-xs font-bold text-[#5C3D1E] mb-2 px-1">
+                        <div class="flex items-center justify-between text-xs font-bold text-[#5C3D1E] mb-2 px-1">
+                            <span class="text-[11px] text-[#1F5C3A]">❄ Hogwarts &amp; Xmas</span>
                             <span id="page-indicator-text">第 1 / 8 頁</span>
                         </div>
                         <div class="grid grid-cols-8 gap-1">
@@ -782,21 +881,34 @@
                          【第 1 頁：photo1.jpg】
                          ==================================================== -->
                     <div id="chapter-1" class="chapter-content space-y-6">
-                        <div class="magic-photo-frame">
-                            <div class="photo-square-box">
-                                <img src="./photo1.jpg" alt="我們第一次拍貼機合照">
+                        <div>
+                            <div class="fairy-lights">
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
                             </div>
-                            <div class="pt-2.5 text-center">
-                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們第一次拍貼機合照 ✦</p>
+                            <div class="magic-photo-frame">
+                                <div class="photo-square-box">
+                                    <img src="./photo1.jpg" alt="第一次拍貼機合照">
+                                </div>
+                                <div class="pt-2.5 text-center">
+                                    <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">🎄 ✦ 第一次拍貼機合照 ✦ ❄</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                        <div class="bg-[#FAF2E1]/80 border border-[#C5A876] rounded-lg p-4 shadow-inner relative">
+                            <span class="absolute -top-2.5 right-3 bg-[#8B1A1A] text-[#F3E5AB] text-[10px] px-2 py-0.5 rounded-full border border-[#D4AF37]">9¾ 記憶</span>
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
-                                    還記得我們第一次一起看電影玩拍貼機那天嗎？可能是因為緊張吧~我笑得好僵...冏
+                                    還記得我們第一次一起看電影嗎？看完動物方城市2後我們去拍拍貼機，可能是因為緊張吧~我笑得好僵...冏
                                 </p>
+                                <p class="mt-2 text-right text-xs font-semibold text-[#7A5218]">2025/12/27</p>
                             </div>
                         </div>
 
@@ -814,21 +926,35 @@
                          【第 2 頁：photo2.jpg】
                          ==================================================== -->
                     <div id="chapter-2" class="chapter-content chapter-hidden space-y-6">
-                        <div class="magic-photo-frame">
-                            <div class="photo-square-box">
-                                <img src="./photo2.jpg" alt="河樂廣場">
+                        <div>
+                            <div class="fairy-lights">
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-red"></span>
                             </div>
-                            <div class="pt-2.5 text-center">
-                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 河樂廣場 ✦</p>
+                            <div class="magic-photo-frame">
+                                <div class="photo-square-box">
+                                    <img src="./photo2.jpg" alt="河樂廣場">
+                                </div>
+                                <div class="pt-2.5 text-center">
+                                    <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">⭐ ✦ 河樂廣場 ✦ ❄</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                        <div class="bg-[#FAF2E1]/80 border border-[#C5A876] rounded-lg p-4 shadow-inner relative">
+                            <span class="absolute -top-2.5 right-3 bg-[#1F5C3A] text-[#F3E5AB] text-[10px] px-2 py-0.5 rounded-full border border-[#D4AF37]">冬日微風</span>
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
-                                    那天的天空真的好漂亮，跟你一樣><
+                                    那天我們帶奇奇出去散步，送奇奇回家時第一次見到你媽媽，老實說蠻緊張的，還好你媽媽的態度也很和善～<br>
+                                    那天的天空真的很漂亮，跟你一樣❤️
                                 </p>
+                                <p class="mt-2 text-right text-xs font-semibold text-[#7A5218]">2026/01/26</p>
                             </div>
                         </div>
 
@@ -846,21 +972,34 @@
                          【第 3 頁：photo3.jpg】
                          ==================================================== -->
                     <div id="chapter-3" class="chapter-content chapter-hidden space-y-6">
-                        <div class="magic-photo-frame">
-                            <div class="photo-square-box">
-                                <img src="./photo3.jpg" alt="我們正式再一起了">
+                        <div>
+                            <div class="fairy-lights">
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
                             </div>
-                            <div class="pt-2.5 text-center">
-                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 我們正式再一起了 ✦</p>
+                            <div class="magic-photo-frame">
+                                <div class="photo-square-box">
+                                    <img src="./photo3.jpg" alt="我們正式再一起了">
+                                </div>
+                                <div class="pt-2.5 text-center">
+                                    <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">🪄 ✦ 我們正式再一起了 ✦ ✨</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                        <div class="bg-[#FAF2E1]/80 border border-[#C5A876] rounded-lg p-4 shadow-inner relative">
+                            <span class="absolute -top-2.5 right-3 bg-[#8B1A1A] text-[#F3E5AB] text-[10px] px-2 py-0.5 rounded-full border border-[#D4AF37]">咒語生效</span>
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
-                                    一直到這個時候才給你一個很正式的告白，你等很久了吧
+                                    一直到這個時候才給你一個很正式的告白，你等很久了吧，那天的我們好像笑的特別燦爛，對吧？
                                 </p>
+                                <p class="mt-2 text-right text-xs font-semibold text-[#7A5218]">2026/04/18</p>
                             </div>
                         </div>
 
@@ -875,7 +1014,7 @@
                     </div>
 
                     <!-- ====================================================
-                         【第 4 頁：photo4.jpg】
+                         【第 4 頁：photo4.jpg — 指定多比裝飾】
                          ==================================================== -->
                     <div id="chapter-4" class="chapter-content chapter-hidden space-y-6">
                         <div class="magic-photo-frame">
@@ -887,11 +1026,39 @@
                             </div>
                         </div>
 
-                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                        <!-- 哈利波特角色：多比專屬裝飾 -->
+                        <div class="dobby-badge">
+                            <svg class="dobby-svg-anim" width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="多比裝飾">
+                                <!-- 多比大耳朵 -->
+                                <path d="M18 28 C5 22, 2 30, 14 36 C17 37, 20 36, 22 35 Z" fill="#E5C8A8" stroke="#6E4B26" stroke-width="1.5"/>
+                                <path d="M46 28 C59 22, 62 30, 50 36 C47 37, 44 36, 42 35 Z" fill="#E5C8A8" stroke="#6E4B26" stroke-width="1.5"/>
+                                <!-- 多比頭部 -->
+                                <ellipse cx="32" cy="31" rx="13" ry="14" fill="#EED4B7" stroke="#6E4B26" stroke-width="1.5"/>
+                                <!-- 網球般的大眼睛 -->
+                                <circle cx="27" cy="29" r="3.6" fill="#7CC6A6" stroke="#2C1E12" stroke-width="1"/>
+                                <circle cx="27" cy="29" r="1.5" fill="#0F172A"/>
+                                <circle cx="37" cy="29" r="3.6" fill="#7CC6A6" stroke="#2C1E12" stroke-width="1"/>
+                                <circle cx="37" cy="29" r="1.5" fill="#0F172A"/>
+                                <!-- 小鼻子與微笑 -->
+                                <circle cx="32" cy="34" r="1.4" fill="#6E4B26"/>
+                                <path d="M27 38 Q32 41 37 38" stroke="#6E4B26" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                                <!-- 枕套衣領與自由襪子 -->
+                                <path d="M21 45 L32 52 L43 45 L46 58 L18 58 Z" fill="#FAF3E6" stroke="#996515" stroke-width="1.3"/>
+                                <path d="M42 50 L54 46 L56 52 L46 56 Z" fill="#8B1A1A" stroke="#D4AF37" stroke-width="1"/>
+                                <circle cx="55.5" cy="49" r="2.2" fill="#F3E5AB"/>
+                            </svg>
+                            <div class="text-xs leading-relaxed text-[#3B2313]">
+                                <p class="font-bold text-[#8B1A1A]">🧦 多比說：哈利波特的哈利把襪子給了多比，多比自由了！</p>
+                                <p class="text-[#5C3D1E]">（但你的襪子留在車上，多比決定先幫你保管～）</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF2E1]/80 border border-[#C5A876] rounded-lg p-4 shadow-inner">
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
-                                    玩得滿身大汗的一天，知道沒有危險才把你拖下來，沒有嚇到你吧~
+                                    超級好玩但很累的一天，知道沒有危險才把你拖下來，沒有嚇到你吧？<br>
+                                    好像也是第一次開車下去找你，下次記得不要再把襪子丟我車上了，不管你給我多少襪子我都不會離開你的😗
                                 </p>
                             </div>
                         </div>
@@ -910,20 +1077,32 @@
                          【第 5 頁：photo5.jpg】
                          ==================================================== -->
                     <div id="chapter-5" class="chapter-content chapter-hidden space-y-6">
-                        <div class="magic-photo-frame">
-                            <div class="photo-square-box">
-                                <img src="./photo5.jpg" alt="閃動格子">
+                        <div>
+                            <div class="fairy-lights">
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
                             </div>
-                            <div class="pt-2.5 text-center">
-                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 閃動格子 ✦</p>
+                            <div class="magic-photo-frame">
+                                <div class="photo-square-box">
+                                    <img src="./photo5.jpg" alt="閃動格子">
+                                </div>
+                                <div class="pt-2.5 text-center">
+                                    <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">🎄 ✦ 閃動格子 ✦ 🎁</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                        <div class="bg-[#FAF2E1]/80 border border-[#C5A876] rounded-lg p-4 shadow-inner relative">
+                            <span class="absolute -top-2.5 right-3 bg-[#1F5C3A] text-[#F3E5AB] text-[10px] px-2 py-0.5 rounded-full border border-[#D4AF37]">燈光挑戰</span>
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
-                                    第一次跟你一起玩這個，還好我們沒有撞成一團哈哈
+                                    好久之前就聽你說過閃動格子，一直很好奇到底是怎麼玩的，趕在新光三越結束營業前體驗一下，之後要玩的話要去其他縣市了，下一次目標要破100關喔💪
                                 </p>
                             </div>
                         </div>
@@ -942,20 +1121,32 @@
                          【第 6 頁：photo6.jpg】
                          ==================================================== -->
                     <div id="chapter-6" class="chapter-content chapter-hidden space-y-6">
-                        <div class="magic-photo-frame">
-                            <div class="photo-square-box">
-                                <img src="./photo6.jpg" alt="溪頭爬山">
+                        <div>
+                            <div class="fairy-lights">
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-red"></span>
                             </div>
-                            <div class="pt-2.5 text-center">
-                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 溪頭爬山 ✦</p>
+                            <div class="magic-photo-frame">
+                                <div class="photo-square-box">
+                                    <img src="./photo6.jpg" alt="溪頭爬山">
+                                </div>
+                                <div class="pt-2.5 text-center">
+                                    <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">🌲 ✦ 溪頭爬山 ✦ ❄</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                        <div class="bg-[#FAF2E1]/80 border border-[#C5A876] rounded-lg p-4 shadow-inner relative">
+                            <span class="absolute -top-2.5 right-3 bg-[#8B1A1A] text-[#F3E5AB] text-[10px] px-2 py-0.5 rounded-full border border-[#D4AF37]">森林秘境</span>
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
-                                    我覺得我們兩個真的要多運動欸，體力好像還不如其他長輩
+                                    上次去溪頭爬山完的感想是，感覺我們需要多運動欸哈哈，明明就只是走走而已還累成這樣，還有你給我的衣服我很喜歡喔，很好看💕
                                 </p>
                             </div>
                         </div>
@@ -974,20 +1165,33 @@
                          【第 7 頁：photo7.jpg】
                          ==================================================== -->
                     <div id="chapter-7" class="chapter-content chapter-hidden space-y-6">
-                        <div class="magic-photo-frame">
-                            <div class="photo-square-box">
-                                <img src="./photo7.jpg" alt="睡美人">
+                        <div>
+                            <div class="fairy-lights">
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
                             </div>
-                            <div class="pt-2.5 text-center">
-                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 睡美人 ✦</p>
+                            <div class="magic-photo-frame">
+                                <div class="photo-square-box">
+                                    <img src="./photo7.jpg" alt="睡美人">
+                                </div>
+                                <div class="pt-2.5 text-center">
+                                    <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">🌙 ✦ 睡美人 ✦ ❄</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                        <div class="bg-[#FAF2E1]/80 border border-[#C5A876] rounded-lg p-4 shadow-inner relative">
+                            <span class="absolute -top-2.5 right-3 bg-[#1F5C3A] text-[#F3E5AB] text-[10px] px-2 py-0.5 rounded-full border border-[#D4AF37]">甜夢咒語</span>
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
-                                    我寶寶就是天生麗質，連睡覺都這麼好看
+                                    我手機裡有好多你睡覺的照片，畢竟你睡著的樣子真的很可愛☺️<br>
+                                    有一次你睡到嘟嘴巴，不知道是夢到什麼，是在親奇奇嗎？下次是夢到親我就好了🤣
                                 </p>
                             </div>
                         </div>
@@ -1006,20 +1210,32 @@
                          【第 8 頁：photo8.jpg】
                          ==================================================== -->
                     <div id="chapter-8" class="chapter-content chapter-hidden space-y-6">
-                        <div class="magic-photo-frame">
-                            <div class="photo-square-box">
-                                <img src="./photo8.jpg" alt="再忙 也要好好吃飯！">
+                        <div>
+                            <div class="fairy-lights">
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
                             </div>
-                            <div class="pt-2.5 text-center">
-                                <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✦ 再忙 也要好好吃飯！ ✦</p>
+                            <div class="magic-photo-frame">
+                                <div class="photo-square-box">
+                                    <img src="./photo8.jpg" alt="再忙 也要好好吃飯！">
+                                </div>
+                                <div class="pt-2.5 text-center">
+                                    <p class="text-xs font-semibold text-[#5C3D1E] tracking-wider">🎄 ✦ 再忙 也要好好吃飯！ ✦ ✨</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="bg-[#FAF2E1]/75 border border-[#C5A876] rounded-lg p-4 shadow-inner">
+                        <div class="bg-[#FAF2E1]/80 border border-[#C5A876] rounded-lg p-4 shadow-inner relative">
+                            <span class="absolute -top-2.5 right-3 bg-[#8B1A1A] text-[#F3E5AB] text-[10px] px-2 py-0.5 rounded-full border border-[#D4AF37]">Merry Xmas</span>
                             <div class="handwriting-area text-[15px] text-[#2C1E12] min-h-[160px]">
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
-                                    2026這一年因為有你，我的生活變得豐富很多，遠距離是我們一開始都沒想像過的交往方式，不知道到目前為止，我表現得還好嗎？身為妳的男友其實也想對妳好一點，奈何距離的關係讓我們關係升溫很慢，偶爾會讓我感到有點愧疚，這幾天就讓我們好好珍惜，再迎接接下來近半年的分別吧，記得呦，再忙，也要好好吃飯，我永遠愛妳！
+                                    2026這一年因為有你，我的生活變得豐富很多，遠距離是我們一開始都沒想像過的交往方式，不知道到目前為止，我表現得都還好嗎？身為妳的男友其實也想對妳好一點，奈何距離的關係讓我們關係升溫很慢，偶爾會讓我感到有點愧疚跟無力，這幾天就讓我們好好相處，再迎接接下來近半年的分別吧，記得呦，再忙，也要好好吃飯，我永遠愛妳！
                                 </p>
                                 <p class="mt-4 text-right font-bold text-[#3B2313]">
                                     永遠愛妳的 仕印
@@ -1039,7 +1255,7 @@
 
                     <!-- 信件底部裝飾 -->
                     <footer class="mt-8 pt-4 border-t border-[#996515]/30 text-center">
-                        <p class="font-cinzel text-[10px] tracking-[0.2em] text-[#7A5218]">A little surprise for you</p>
+                        <p class="font-cinzel text-[10px] tracking-[0.2em] text-[#7A5218]">🎄 A little surprise for you ✦</p>
                     </footer>
 
                 </div>
@@ -1075,7 +1291,6 @@
                 lockErrorMsg.classList.add('hidden');
                 pageLock.classList.add('unlocked');
 
-                // 解鎖後啟動第一頁貓頭鷹動畫與音樂
                 setTimeout(() => {
                     pageLanding.classList.add('active');
                     tryPlayBgm();
@@ -1091,7 +1306,7 @@
         });
 
         /**
-         * 初始化夜空星星與魔法粒子特效
+         * 初始化夜空星星、雪花與魔法粒子特效
          */
         function initMagicSky() {
             const starfield = document.getElementById('starfield-layer');
@@ -1160,7 +1375,6 @@
             updateMusicUI(false);
         }
 
-        // 右上角音樂開關按鈕點擊
         musicToggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (!isUnlocked || isLetterOpened) return;
@@ -1174,7 +1388,6 @@
             }
         });
 
-        // 若自動播放被阻擋，輕觸首頁任一處即啟動循環播放
         function handleFirstInteraction(e) {
             if (!isUnlocked || isLetterOpened || userManuallyPaused) return;
             if (e.target && e.target.closest('#open-letter-btn')) return;
@@ -1184,7 +1397,7 @@
         document.addEventListener('click', handleFirstInteraction);
 
         /**
-         * 頁面切換邏輯：從首頁(貓頭鷹送信) 過場到 第二頁(羊皮紙信箋)
+         * 頁面切換邏輯
          */
         const pageLanding = document.getElementById('page-landing');
         const pageLetter = document.getElementById('page-letter');
@@ -1192,16 +1405,13 @@
         const closingOverlay = document.getElementById('closing-overlay');
         const openLetterBtn = document.getElementById('open-letter-btn');
 
-        // 點擊「打開看看」按鈕 -> 停止循環音樂並進入第二頁
         openLetterBtn.addEventListener('click', () => {
             isLetterOpened = true;
             stopBgmCompletely();
 
-            // 1. 觸發火漆解封與魔法閃光過場
             transitionOverlay.classList.add('active');
             pageLanding.classList.add('fade-out');
 
-            // 2. 延遲後顯示羊皮紙信箋並淡出閃光
             setTimeout(() => {
                 pageLetter.classList.add('visible');
                 pageLetter.scrollTop = 0;
@@ -1212,7 +1422,6 @@
             }, 650);
         });
 
-        // 第 1 頁按「上一頁」回到貓頭鷹送信畫面
         function backToOwlHome() {
             pageLetter.classList.remove('visible');
             
@@ -1221,7 +1430,6 @@
                 userManuallyPaused = false;
                 pageLanding.classList.remove('fade-out');
                 
-                // 重新觸發貓頭鷹飛行進場動畫
                 const owlWrapper = document.getElementById('owl-wrapper');
                 const ctaBox = document.getElementById('landing-cta-box');
                 
@@ -1233,12 +1441,10 @@
                 owlWrapper.style.animation = '';
                 ctaBox.style.animation = '';
 
-                // 重新循環播放首頁音樂
                 tryPlayBgm();
             }, 400);
         }
 
-        // 第 8 頁按「閱讀完畢」：顯示信封關上與蓋火漆動畫，隨後嘗試關閉網頁
         function finishReading() {
             closingOverlay.classList.add('active');
 
@@ -1248,12 +1454,11 @@
                     window.close();
                 } catch (e) {}
 
-                // 若因手機瀏覽器安全限制無法由腳本自動關閉分頁，顯示溫馨提示
                 const subMsg = document.getElementById('closing-sub-msg');
                 if (subMsg) {
                     subMsg.textContent = '信件已妥善收好，現在可以安心關閉視窗囉 ♥';
                 }
-            }, 6000);
+            }, 2500);
         }
 
         /**
@@ -1287,7 +1492,6 @@
             pageLetter.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // 網頁載入完成後啟動星空粒子
         window.addEventListener('DOMContentLoaded', () => {
             initMagicSky();
         });
