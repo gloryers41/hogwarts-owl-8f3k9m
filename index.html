@@ -1274,7 +1274,7 @@
                                 <p>寶貝：</p>
                                 <p class="mt-2 text-[#5C3D1E]/95">
                                     最後，想跟妳說說2026這一年的感想，因為有妳，我的生活變得豐富很多，目標也變得明確了，雖然遠距離對我們而言是一個很大的挑戰，但我已經在想辦法往有妳在的地方靠近了，要委屈妳等我一陣子喔，相信我們都可以度過這段時間。<br>
-                                    不知道到目前為止，我表現得都還好嗎？若要給我我今年的表現打一個分數的話，滿分一百妳會給我幾分呢，我個人一定是給妳超過100分的！畢竟妳在澳洲也很認真生活，但是記得呦，再忙，也要好好吃飯，愛妳！
+                                    不知道到目前為止，我表現得都還好嗎？若要給我我今年的表現打一個分數的話，滿分一百妳會給我幾分呢，我個人一定是給妳超過100分的！畢竟妳不管在哪都有想到我，在澳洲生活要好好加油喔，也許會有點忙碌，但是記得呦，再忙，也要好好吃飯，愛妳！
                                 </p>
                                 <p class="mt-4 text-right font-bold text-[#3B2313]">
                                     永遠愛妳的 仕印
@@ -1418,15 +1418,26 @@
         }
 
         function tryPlayLetterBgm() {
-            if (!isUnlocked || !isLetterOpened || !letterBgm) return;
+            if (!isUnlocked || !isLetterOpened || isLetterBgmStoppedByUser || !letterBgm) return;
+            if (!letterBgm.getAttribute('src')) {
+                letterBgm.setAttribute('src', './letter-bgm.mp3');
+            }
             letterBgm.loop = true;
             letterBgm.play().catch(() => {});
         }
 
+        let isLetterBgmStoppedByUser = false;
+
         function stopLetterBgmCompletely() {
+            isLetterBgmStoppedByUser = true;
             if (!letterBgm) return;
+            letterBgm.loop = false;
             letterBgm.pause();
             letterBgm.currentTime = 0;
+            try {
+                letterBgm.removeAttribute('src');
+                letterBgm.load();
+            } catch (e) {}
         }
 
         musicToggleBtn.addEventListener('click', (e) => {
@@ -1447,7 +1458,7 @@
             if (e.target && e.target.closest('#open-letter-btn')) return;
             if (!isLetterOpened && !userManuallyPaused) {
                 tryPlayBgm();
-            } else if (isLetterOpened && letterBgm && letterBgm.paused) {
+            } else if (isLetterOpened && !isLetterBgmStoppedByUser && letterBgm && letterBgm.paused) {
                 tryPlayLetterBgm();
             }
         }
@@ -1465,6 +1476,7 @@
 
         openLetterBtn.addEventListener('click', () => {
             isLetterOpened = true;
+            isLetterBgmStoppedByUser = false;
             stopBgmCompletely();
             tryPlayLetterBgm();
 
@@ -1610,6 +1622,12 @@
         function finishReading() {
             stopLetterBgmCompletely();
             closingOverlay.classList.add('active');
+            if (letterBgm) {
+                letterBgm.onplay = () => {
+                    letterBgm.pause();
+                    letterBgm.currentTime = 0;
+                };
+            }
 
             requestAnimationFrame(() => {
                 const sfxSpell = document.getElementById('sfx-spell');
