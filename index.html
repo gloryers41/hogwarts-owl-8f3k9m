@@ -447,9 +447,8 @@
             border: 1px solid #C5A876;
             border-radius: 12px;
             box-shadow: 
-                0 12px 35px rgba(0, 0, 0, 0.85),
-                inset 0 0 35px rgba(139, 101, 47, 0.45),
-                inset 0 0 8px rgba(92, 62, 24, 0.6);
+                0 10px 24px rgba(0, 0, 0, 0.75),
+                inset 0 0 20px rgba(139, 101, 47, 0.35);
             position: relative;
         }
 
@@ -514,14 +513,14 @@
             border-radius: 50% 50% 45% 45%;
             animation: bulbGlow 2.2s ease-in-out infinite alternate;
         }
-        .bulb-red { background: #C82333; box-shadow: 0 0 8px rgba(200, 35, 51, 0.75); }
-        .bulb-gold { background: #E5B93C; box-shadow: 0 0 8px rgba(229, 185, 60, 0.8); animation-delay: 0.4s; }
-        .bulb-green { background: #1E7E4B; box-shadow: 0 0 8px rgba(30, 126, 75, 0.75); animation-delay: 0.8s; }
-        .bulb-ice { background: #93C5FD; box-shadow: 0 0 8px rgba(147, 197, 253, 0.75); animation-delay: 1.2s; }
+        .bulb-red { background: #C82333; box-shadow: 0 0 4px rgba(200, 35, 51, 0.65); }
+        .bulb-gold { background: #E5B93C; box-shadow: 0 0 4px rgba(229, 185, 60, 0.7); animation-delay: 0.4s; }
+        .bulb-green { background: #1E7E4B; box-shadow: 0 0 4px rgba(30, 126, 75, 0.65); animation-delay: 0.8s; }
+        .bulb-ice { background: #93C5FD; box-shadow: 0 0 4px rgba(147, 197, 253, 0.65); animation-delay: 1.2s; }
 
         @keyframes bulbGlow {
-            0% { opacity: 0.55; transform: scale(0.92); }
-            100% { opacity: 1; transform: scale(1.12); }
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
         }
 
         .photo-square-box {
@@ -578,12 +577,29 @@
             display: none;
             opacity: 0;
         }
+
+        /* 效能優化：依頁面狀態暫停非當前畫面動畫 */
+        #mobile-app-container.reading-mode #starfield-layer,
+        #mobile-app-container.reading-mode #owl-wrapper,
+        #mobile-app-container.reading-mode .owl-hover,
+        #mobile-app-container.reading-mode .wing-left,
+        #mobile-app-container.reading-mode .wing-right {
+            animation-play-state: paused !important;
+        }
+        #mobile-app-container.reading-mode .star,
+        #mobile-app-container.reading-mode .magic-particle {
+            animation-play-state: paused !important;
+        }
+        #mobile-app-container.locked-mode .star,
+        #mobile-app-container.locked-mode .magic-particle {
+            animation-play-state: paused !important;
+        }
     </style>
 </head>
 <body>
 
     <!-- 手機直向主容器 (最大寬度 430px 置中) -->
-    <div id="mobile-app-container">
+    <div id="mobile-app-container" class="locked-mode">
         
         <!-- 動態星空與魔法粒子層 (背景共用) -->
         <div id="starfield-layer" class="absolute inset-0 pointer-events-none z-0"></div>
@@ -595,7 +611,7 @@
              【第零頁：魔法通關密碼鎖屏】
              ======================================================== -->
         <section id="page-lock">
-            <div id="lock-card" class="w-full bg-[#0D0F1E]/90 backdrop-blur-md border border-[#D4AF37]/60 rounded-2xl p-6 text-center shadow-[0_0_35px_rgba(212,175,55,0.25)]">
+            <div id="lock-card" class="w-full bg-[#0D0F1E]/90  border border-[#D4AF37]/60 rounded-2xl p-6 text-center shadow-[0_0_35px_rgba(212,175,55,0.25)]">
                 <!-- 魔法火漆鎖頭徽章 -->
                 <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#A61C1C] to-[#5E0B0B] border-2 border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.45)] flex items-center justify-center mx-auto mb-4">
                     <span class="font-cinzel text-2xl font-bold text-[#F3E5AB]">♥</span>
@@ -653,7 +669,7 @@
             <div id="owl-wrapper" class="flex flex-col items-center justify-center">
                 <div class="owl-hover relative">
                     <!-- 貓頭鷹後方魔法月光暈 -->
-                    <div class="absolute inset-0 bg-[#F3E5AB] rounded-full blur-2xl opacity-20 scale-110"></div>
+                    <div class="absolute inset-0 rounded-full opacity-25 scale-110" style="background: radial-gradient(circle, #F3E5AB 0%, transparent 68%);"></div>
                     
                     <!-- 精緻雪鴞貓頭鷹 SVG 插畫 (戴著聖誕帽) -->
                     <svg width="210" height="190" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 drop-shadow-[0_10px_15px_rgba(0,0,0,0.8)]">
@@ -720,7 +736,7 @@
             <!-- 中央訊息與「打開看看」按鈕區 -->
             <div id="landing-cta-box" class="w-full px-6 flex flex-col items-center text-center mb-6">
                 <!-- 魔法提示框 -->
-                <div class="bg-[#0D0F1E]/80 backdrop-blur-md border border-[#D4AF37]/60 rounded-2xl px-6 py-5 shadow-[0_0_25px_rgba(212,175,55,0.25)] mb-6 w-full">
+                <div class="bg-[#0D0F1E]/80  border border-[#D4AF37]/60 rounded-2xl px-6 py-5 shadow-[0_0_25px_rgba(212,175,55,0.25)] mb-6 w-full">
                     <div class="flex items-center justify-center gap-2 mb-2">
                         <span class="text-[#D4AF37] text-sm">🎄</span>
                         <span class="text-xs tracking-widest text-[#D4AF37]/90">冬日特快魔法信件</span>
@@ -742,7 +758,7 @@
             <!-- 底部霍格華茲魔法城堡夜景剪影 SVG -->
             <div class="w-full relative z-10 pointer-events-none select-none leading-none">
                 <!-- 城堡背後暖金色光暈 -->
-                <div class="w-64 h-24 bg-[#D4AF37]/15 blur-2xl rounded-full mx-auto -mb-16"></div>
+                <div class="w-64 h-24 rounded-full mx-auto -mb-16" style="background: radial-gradient(ellipse at center, rgba(212,175,55,0.2) 0%, transparent 70%);"></div>
                 
                 <svg viewBox="0 0 430 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
                     <defs>
@@ -861,9 +877,15 @@
 
                     <!-- 8 頁切換列 -->
                     <div class="mb-5">
-                        <div class="flex items-center justify-between text-xs font-bold text-[#5C3D1E] mb-2 px-1">
-                            <span class="text-[11px] text-[#1F5C3A]">❄ Merry Christmas &amp; Happy New Year</span>
-                            <span id="page-indicator-text">第 1 / 8 頁</span>
+                        <div class="flex items-center justify-between text-xs font-bold text-[#5C3D1E] mb-2 px-1 gap-2">
+                            <span class="text-[11px] text-[#1F5C3A] truncate">❄ Merry Christmas &amp; Happy New Year</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button id="letter-music-toggle-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6D5B8] border border-[#996515]/50 text-[#5C3D1E] text-[10px] font-bold active:scale-95 transition">
+                                    <span id="letter-music-icon">🔇</span>
+                                    <span id="letter-music-label">音樂</span>
+                                </button>
+                                <span id="page-indicator-text">第 1 / 8 頁</span>
+                            </div>
                         </div>
                         <div class="grid grid-cols-8 gap-1">
                             <button type="button" onclick="switchChapter(1)" id="tab-btn-1" class="py-1.5 rounded text-xs font-bold bg-[#8B1A1A] text-[#F3E5AB] border border-[#D4AF37] shadow-sm transition">1</button>
@@ -1306,6 +1328,7 @@
                 isUnlocked = true;
                 lockErrorMsg.classList.add('hidden');
                 pageLock.classList.add('unlocked');
+                appContainer.classList.remove('locked-mode');
 
                 setTimeout(() => {
                     pageLanding.classList.add('active');
@@ -1329,7 +1352,7 @@
             starfield.innerHTML = '';
 
             // 產生 45 顆閃爍星辰
-            for (let i = 0; i < 45; i++) {
+            for (let i = 0; i < 22; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
                 const size = Math.random() * 2.5 + 1;
@@ -1343,7 +1366,7 @@
             }
 
             // 產生 18 顆上升的金色魔法光點
-            for (let i = 0; i < 18; i++) {
+            for (let i = 0; i < 9; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'magic-particle';
                 particle.style.left = `${Math.random() * 95}%`;
@@ -1357,25 +1380,32 @@
         /**
          * 背景音樂控制邏輯 (Hedwig's Theme 循環播放，按下「打開看看」停止)
          */
+        const appContainer = document.getElementById('mobile-app-container');
         const bgm = document.getElementById('bgm');
         const musicToggleBtn = document.getElementById('music-toggle-btn');
         const musicIcon = document.getElementById('music-icon');
         const musicLabel = document.getElementById('music-label');
-        let isLetterOpened = false;
+        const letterMusicToggleBtn = document.getElementById('letter-music-toggle-btn');
+        const letterMusicIcon = document.getElementById('letter-music-icon');
+        const letterMusicLabel = document.getElementById('letter-music-label');
         let userManuallyPaused = false;
 
         function updateMusicUI(isPlaying) {
             if (isPlaying) {
                 musicIcon.textContent = '🎵';
                 musicLabel.textContent = '魔法音樂播放中';
+                if (letterMusicIcon) letterMusicIcon.textContent = '🎵';
+                if (letterMusicLabel) letterMusicLabel.textContent = '播放中';
             } else {
                 musicIcon.textContent = '🔇';
                 musicLabel.textContent = '點擊開啟魔法音樂';
+                if (letterMusicIcon) letterMusicIcon.textContent = '🔇';
+                if (letterMusicLabel) letterMusicLabel.textContent = '已暫停';
             }
         }
 
         function tryPlayBgm() {
-            if (!isUnlocked || isLetterOpened || userManuallyPaused || !bgm) return;
+            if (!isUnlocked || userManuallyPaused || !bgm) return;
             bgm.loop = true;
             bgm.play().then(() => {
                 updateMusicUI(true);
@@ -1384,16 +1414,9 @@
             });
         }
 
-        function stopBgmCompletely() {
-            if (!bgm) return;
-            bgm.pause();
-            bgm.currentTime = 0;
-            updateMusicUI(false);
-        }
-
-        musicToggleBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (!isUnlocked || isLetterOpened) return;
+        function toggleBgm(e) {
+            if (e) e.stopPropagation();
+            if (!isUnlocked || !bgm) return;
             if (bgm.paused) {
                 userManuallyPaused = false;
                 tryPlayBgm();
@@ -1402,12 +1425,18 @@
                 bgm.pause();
                 updateMusicUI(false);
             }
-        });
+        }
 
-        function handleFirstInteraction(e) {
-            if (!isUnlocked || isLetterOpened || userManuallyPaused) return;
-            if (e.target && e.target.closest('#open-letter-btn')) return;
-            tryPlayBgm();
+        musicToggleBtn.addEventListener('click', toggleBgm);
+        if (letterMusicToggleBtn) {
+            letterMusicToggleBtn.addEventListener('click', toggleBgm);
+        }
+
+        function handleFirstInteraction() {
+            if (!isUnlocked || userManuallyPaused) return;
+            if (bgm && bgm.paused) {
+                tryPlayBgm();
+            }
         }
         document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
         document.addEventListener('click', handleFirstInteraction);
@@ -1422,14 +1451,15 @@
         const openLetterBtn = document.getElementById('open-letter-btn');
 
         openLetterBtn.addEventListener('click', () => {
-            isLetterOpened = true;
-            stopBgmCompletely();
+            // 延續播放背景音樂（若尚未開始則於此次點擊嘗試播放）
+            tryPlayBgm();
 
             transitionOverlay.classList.add('active');
             pageLanding.classList.add('fade-out');
 
             setTimeout(() => {
                 pageLetter.classList.add('visible');
+                appContainer.classList.add('reading-mode');
                 pageLetter.scrollTop = 0;
                 
                 setTimeout(() => {
@@ -1442,8 +1472,7 @@
             pageLetter.classList.remove('visible');
             
             setTimeout(() => {
-                isLetterOpened = false;
-                userManuallyPaused = false;
+                appContainer.classList.remove('reading-mode');
                 pageLanding.classList.remove('fade-out');
                 
                 const owlWrapper = document.getElementById('owl-wrapper');
