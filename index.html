@@ -878,15 +878,9 @@
 
                     <!-- 8 頁切換列 -->
                     <div class="mb-5">
-                        <div class="flex items-center justify-between text-xs font-bold text-[#5C3D1E] mb-2 px-1 gap-2">
-                            <span class="text-[11px] text-[#1F5C3A] truncate">❄ Merry Christmas &amp; Happy New Year</span>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <button id="letter-music-toggle-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6D5B8] border border-[#996515]/50 text-[#5C3D1E] text-[10px] font-bold active:scale-95 transition">
-                                    <span id="letter-music-icon">🔇</span>
-                                    <span id="letter-music-label">音樂</span>
-                                </button>
-                                <span id="page-indicator-text">第 1 / 8 頁</span>
-                            </div>
+                        <div class="flex items-center justify-between text-xs font-bold text-[#5C3D1E] mb-2 px-1">
+                            <span class="text-[11px] text-[#1F5C3A]">❄ Merry Christmas &amp; Happy New Year</span>
+                            <span id="page-indicator-text" class="shrink-0">第 1 / 8 頁</span>
                         </div>
                         <div class="grid grid-cols-8 gap-1">
                             <button type="button" onclick="switchChapter(1)" id="tab-btn-1" class="py-1.5 rounded text-xs font-bold bg-[#8B1A1A] text-[#F3E5AB] border border-[#D4AF37] shadow-sm transition">1</button>
@@ -1387,12 +1381,8 @@
         const musicToggleBtn = document.getElementById('music-toggle-btn');
         const musicIcon = document.getElementById('music-icon');
         const musicLabel = document.getElementById('music-label');
-        const letterMusicToggleBtn = document.getElementById('letter-music-toggle-btn');
-        const letterMusicIcon = document.getElementById('letter-music-icon');
-        const letterMusicLabel = document.getElementById('letter-music-label');
         let isLetterOpened = false;
         let userManuallyPaused = false;
-        let letterMusicManuallyPaused = false;
 
         function updateMusicUI(isPlaying) {
             if (isPlaying) {
@@ -1401,17 +1391,6 @@
             } else {
                 musicIcon.textContent = '🔇';
                 musicLabel.textContent = '點擊開啟魔法音樂';
-            }
-        }
-
-        function updateLetterMusicUI(isPlaying) {
-            if (!letterMusicIcon || !letterMusicLabel) return;
-            if (isPlaying) {
-                letterMusicIcon.textContent = '🎵';
-                letterMusicLabel.textContent = '播放中';
-            } else {
-                letterMusicIcon.textContent = '🔇';
-                letterMusicLabel.textContent = '已暫停';
             }
         }
 
@@ -1433,20 +1412,15 @@
         }
 
         function tryPlayLetterBgm() {
-            if (!isUnlocked || !isLetterOpened || letterMusicManuallyPaused || !letterBgm) return;
+            if (!isUnlocked || !isLetterOpened || !letterBgm) return;
             letterBgm.loop = true;
-            letterBgm.play().then(() => {
-                updateLetterMusicUI(true);
-            }).catch(() => {
-                updateLetterMusicUI(false);
-            });
+            letterBgm.play().catch(() => {});
         }
 
         function stopLetterBgmCompletely() {
             if (!letterBgm) return;
             letterBgm.pause();
             letterBgm.currentTime = 0;
-            updateLetterMusicUI(false);
         }
 
         musicToggleBtn.addEventListener('click', (e) => {
@@ -1462,27 +1436,12 @@
             }
         });
 
-        if (letterMusicToggleBtn) {
-            letterMusicToggleBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (!isUnlocked || !isLetterOpened || !letterBgm) return;
-                if (letterBgm.paused) {
-                    letterMusicManuallyPaused = false;
-                    tryPlayLetterBgm();
-                } else {
-                    letterMusicManuallyPaused = true;
-                    letterBgm.pause();
-                    updateLetterMusicUI(false);
-                }
-            });
-        }
-
         function handleFirstInteraction(e) {
             if (!isUnlocked) return;
             if (e.target && e.target.closest('#open-letter-btn')) return;
             if (!isLetterOpened && !userManuallyPaused) {
                 tryPlayBgm();
-            } else if (isLetterOpened && !letterMusicManuallyPaused && letterBgm && letterBgm.paused) {
+            } else if (isLetterOpened && letterBgm && letterBgm.paused) {
                 tryPlayLetterBgm();
             }
         }
@@ -1501,7 +1460,6 @@
         openLetterBtn.addEventListener('click', () => {
             isLetterOpened = true;
             stopBgmCompletely();
-            letterMusicManuallyPaused = false;
             tryPlayLetterBgm();
 
             transitionOverlay.classList.add('active');
