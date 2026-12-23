@@ -532,6 +532,10 @@
             border-radius: 4px;
             overflow: hidden;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
         .photo-square-box img {
@@ -1309,12 +1313,12 @@
                                 <span class="fairy-bulb bulb-green"></span>
                             </div>
                             <div class="magic-photo-frame">
-                                <div class="photo-square-box flex items-center justify-center">
+                                <div class="photo-square-box">
                                     <img id="reply-photo-preview" src="" alt="我們的合照預覽" class="hidden">
-                                    <div id="reply-photo-placeholder" class="text-center px-4 text-[#6E4B26]">
-                                        <p class="text-3xl mb-2">📷</p>
+                                    <div id="reply-photo-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 text-[#6E4B26]">
+                                        <p class="text-3xl mb-2 leading-none">📷</p>
                                         <p class="text-xs font-bold">尚未加入合照</p>
-                                        <p class="text-[11px] opacity-80 mt-1">點下方按鈕拍照或選取照片</p>
+                                        <p class="text-[11px] opacity-85 mt-1">點下方按鈕拍照或選取照片</p>
                                     </div>
                                 </div>
                                 <div class="pt-2.5 text-center">
@@ -1346,7 +1350,7 @@
 
                         <!-- GitHub 同步設定 (存在本機 localStorage，不會寫死在 HTML 裡) -->
                         <details id="github-config-box" class="bg-[#FAF2E1]/70 border border-[#996515]/40 rounded-lg p-3 text-xs text-[#3B2313]">
-                            <summary class="font-bold cursor-pointer select-none">⚙️ GitHub 儲存設定（只需設定一次）</summary>
+                            <summary class="font-bold cursor-pointer select-none">⚙️ 告訴貓頭鷹如何送回霍格華茲</summary>
                             <div class="mt-3 space-y-2">
                                 <input id="gh-owner" type="text" placeholder="Owner（例如：your-username）" class="w-full px-2.5 py-2 rounded bg-[#FFFDF7] border border-[#C5A876]">
                                 <input id="gh-repo" type="text" placeholder="Repo（例如：hogwarts-letter）" class="w-full px-2.5 py-2 rounded bg-[#FFFDF7] border border-[#C5A876]">
@@ -1363,7 +1367,7 @@
                         <p id="reply-status-msg" class="text-xs text-center text-[#5C3D1E] min-h-[18px]"></p>
 
                         <button type="button" onclick="uploadReplyToGitHub()" id="upload-reply-btn" class="w-full py-3 rounded-lg bg-gradient-to-r from-[#1F5C3A] via-[#277349] to-[#1F5C3A] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
-                            ☁️ 上傳照片與文字到 GitHub
+                            🦉 請貓頭鷹送出信件
                         </button>
 
                         <div class="flex gap-2 pt-1">
@@ -1853,7 +1857,7 @@
                             message: msg,
                             updatedAt: '本機草稿'
                         }));
-                        setReplyStatus('📸 已加入照片，記得按下方按鈕上傳到 GitHub');
+                        setReplyStatus('📸 已加入照片，記得按下方按鈕請貓頭鷹送出信件');
                     } catch (err) {
                         setReplyStatus('照片讀取失敗，請換一張再試', true);
                     }
@@ -1878,7 +1882,7 @@
         async function loadReplyFromGitHub(showFeedback = false) {
             const cfg = getGitHubConfig();
             if (!cfg.owner || !cfg.repo) {
-                if (showFeedback) setReplyStatus('請先在「GitHub 儲存設定」填入 Owner 與 Repo', true);
+                if (showFeedback) setReplyStatus('請先在「告訴貓頭鷹如何送回霍格華茲」填入 Owner 與 Repo', true);
                 return;
             }
             const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}`;
@@ -1917,7 +1921,7 @@
 
             const btn = document.getElementById('upload-reply-btn');
             btn.disabled = true;
-            setReplyStatus('正在上傳到 GitHub...');
+            setReplyStatus('🦉 貓頭鷹正火速送回霍格華茲...');
 
             const updatedAt = new Date().toLocaleString('zh-TW', { hour12: false });
             const payload = {
@@ -1958,7 +1962,7 @@
 
                 localStorage.setItem(LOCAL_REPLY_KEY, JSON.stringify(payload));
                 renderReplyPreview(payload.image, payload.message, payload.updatedAt);
-                setReplyStatus('🎉 已成功儲存到 GitHub！下次開啟都會看到');
+                setReplyStatus('🎉 已成功送達！');
             } catch (err) {
                 setReplyStatus(`上傳失敗：${err.message}`, true);
             } finally {
