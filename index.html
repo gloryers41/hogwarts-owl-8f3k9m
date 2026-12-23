@@ -879,13 +879,13 @@
                         </div>
                     </header>
 
-                    <!-- 8 頁切換列 -->
+                    <!-- 9 頁切換列 (1~8 信件 + 9 共同回信與合照) -->
                     <div class="mb-5">
                         <div class="flex items-center justify-between text-xs font-bold text-[#5C3D1E] mb-2 px-1">
                             <span class="text-[11px] text-[#1F5C3A]">❄ Merry Christmas &amp; Happy New Year</span>
-                            <span id="page-indicator-text" class="shrink-0">第 1 / 8 頁</span>
+                            <span id="page-indicator-text" class="shrink-0">第 1 / 9 頁</span>
                         </div>
-                        <div class="grid grid-cols-8 gap-1">
+                        <div class="grid grid-cols-9 gap-1">
                             <button type="button" onclick="switchChapter(1)" id="tab-btn-1" class="py-1.5 rounded text-xs font-bold bg-[#8B1A1A] text-[#F3E5AB] border border-[#D4AF37] shadow-sm transition">1</button>
                             <button type="button" onclick="switchChapter(2)" id="tab-btn-2" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">2</button>
                             <button type="button" onclick="switchChapter(3)" id="tab-btn-3" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">3</button>
@@ -894,6 +894,7 @@
                             <button type="button" onclick="switchChapter(6)" id="tab-btn-6" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">6</button>
                             <button type="button" onclick="switchChapter(7)" id="tab-btn-7" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">7</button>
                             <button type="button" onclick="switchChapter(8)" id="tab-btn-8" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">8</button>
+                            <button type="button" onclick="switchChapter(9)" id="tab-btn-9" class="py-1.5 rounded text-xs font-bold bg-[#E6D5B8] text-[#5C3D1E] border border-[#996515]/40 transition">♥</button>
                         </div>
                     </div>
 
@@ -1286,6 +1287,89 @@
                             <button type="button" onclick="switchChapter(7)" class="w-1/2 py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
                                 ⬅ 上一頁
                             </button>
+                            <button type="button" onclick="switchChapter(9)" class="w-1/2 py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                                留下合照與回信 ♥
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <!-- ====================================================
+                         【第 9 頁：我們的合照與回信（可拍照 + 存回 GitHub）】
+                         ==================================================== -->
+                    <div id="chapter-9" class="chapter-content chapter-hidden space-y-5">
+                        <div>
+                            <div class="fairy-lights">
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                                <span class="fairy-bulb bulb-ice"></span>
+                                <span class="fairy-bulb bulb-red"></span>
+                                <span class="fairy-bulb bulb-gold"></span>
+                                <span class="fairy-bulb bulb-green"></span>
+                            </div>
+                            <div class="magic-photo-frame">
+                                <div class="photo-square-box flex items-center justify-center">
+                                    <img id="reply-photo-preview" src="" alt="我們的合照預覽" class="hidden">
+                                    <div id="reply-photo-placeholder" class="text-center px-4 text-[#6E4B26]">
+                                        <p class="text-3xl mb-2">📷</p>
+                                        <p class="text-xs font-bold">尚未加入合照</p>
+                                        <p class="text-[11px] opacity-80 mt-1">點下方按鈕拍照或選取照片</p>
+                                    </div>
+                                </div>
+                                <div class="pt-2.5 text-center">
+                                    <p id="reply-photo-caption" class="text-xs font-semibold text-[#5C3D1E] tracking-wider">✨ ✦ 我們的 2026 聖誕合照 ✦ 🎄</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 拍照 / 選取照片 -->
+                        <div class="flex gap-2">
+                            <label class="w-1/2 py-2.5 px-3 rounded-lg bg-[#FAF2E1] text-[#3B2313] font-bold text-xs border border-[#996515]/60 text-center cursor-pointer active:scale-98 transition">
+                                📸 拍照加入
+                                <input id="reply-camera-input" type="file" accept="image/*" capture="user" class="hidden">
+                            </label>
+                            <label class="w-1/2 py-2.5 px-3 rounded-lg bg-[#FAF2E1] text-[#3B2313] font-bold text-xs border border-[#996515]/60 text-center cursor-pointer active:scale-98 transition">
+                                🖼️ 從相簿選取
+                                <input id="reply-gallery-input" type="file" accept="image/*" class="hidden">
+                            </label>
+                        </div>
+
+                        <!-- 留言輸入區 -->
+                        <div class="bg-[#FAF2E1]/85 border border-[#C5A876] rounded-lg p-4 shadow-inner space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#5C3D1E]">✍️ 留下一段話給未來的我們</span>
+                                <span id="reply-updated-at" class="text-[10px] text-[#7A5218]">尚未儲存</span>
+                            </div>
+                            <textarea id="reply-message-input" rows="5" placeholder="寫下妳看完這封信的想法、想對我說的話，或是給今年表現的分數..." class="w-full p-3 rounded-md bg-[#FFFDF7]/90 border border-[#C5A876] text-[15px] text-[#2C1E12] leading-relaxed focus:outline-none focus:border-[#8B1A1A]"></textarea>
+                        </div>
+
+                        <!-- GitHub 同步設定 (存在本機 localStorage，不會寫死在 HTML 裡) -->
+                        <details id="github-config-box" class="bg-[#FAF2E1]/70 border border-[#996515]/40 rounded-lg p-3 text-xs text-[#3B2313]">
+                            <summary class="font-bold cursor-pointer select-none">⚙️ GitHub 儲存設定（只需設定一次）</summary>
+                            <div class="mt-3 space-y-2">
+                                <input id="gh-owner" type="text" placeholder="Owner（例如：your-username）" class="w-full px-2.5 py-2 rounded bg-[#FFFDF7] border border-[#C5A876]">
+                                <input id="gh-repo" type="text" placeholder="Repo（例如：hogwarts-letter）" class="w-full px-2.5 py-2 rounded bg-[#FFFDF7] border border-[#C5A876]">
+                                <input id="gh-branch" type="text" placeholder="Branch（預設：main）" value="main" class="w-full px-2.5 py-2 rounded bg-[#FFFDF7] border border-[#C5A876]">
+                                <input id="gh-path" type="text" placeholder="儲存路徑（預設：memories/reply.json）" value="memories/reply.json" class="w-full px-2.5 py-2 rounded bg-[#FFFDF7] border border-[#C5A876]">
+                                <input id="gh-token" type="password" placeholder="GitHub Fine-grained PAT（Contents: Read & Write）" class="w-full px-2.5 py-2 rounded bg-[#FFFDF7] border border-[#C5A876]">
+                                <div class="flex gap-2 pt-1">
+                                    <button type="button" onclick="saveGitHubConfig()" class="w-1/2 py-2 rounded bg-[#E6D5B8] text-[#5C3D1E] font-bold border border-[#996515]/50">記住設定</button>
+                                    <button type="button" onclick="loadReplyFromGitHub(true)" class="w-1/2 py-2 rounded bg-[#1F5C3A] text-[#F3E5AB] font-bold">立即讀取雲端</button>
+                                </div>
+                            </div>
+                        </details>
+
+                        <p id="reply-status-msg" class="text-xs text-center text-[#5C3D1E] min-h-[18px]"></p>
+
+                        <button type="button" onclick="uploadReplyToGitHub()" id="upload-reply-btn" class="w-full py-3 rounded-lg bg-gradient-to-r from-[#1F5C3A] via-[#277349] to-[#1F5C3A] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
+                            ☁️ 上傳照片與文字到 GitHub
+                        </button>
+
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="switchChapter(8)" class="w-1/2 py-2.5 rounded-lg bg-[#E6D5B8] text-[#5C3D1E] font-bold text-sm border border-[#996515]/50 active:scale-98 transition">
+                                ⬅ 上一頁
+                            </button>
                             <button type="button" onclick="finishReading()" class="w-1/2 py-3 rounded-lg bg-gradient-to-r from-[#7A1212] via-[#991B1B] to-[#7A1212] text-[#F3E5AB] font-bold text-sm tracking-widest border border-[#D4AF37] shadow-md active:scale-98 transition">
                                 閱讀完畢 ✉️
                             </button>
@@ -1655,7 +1739,232 @@
         /**
          * 羊皮紙內部 8 頁切換
          */
-        const TOTAL_CHAPTERS = 8;
+        const TOTAL_CHAPTERS = 9;
+
+        const GH_CFG_KEY = 'hogwarts_reply_gh_cfg_v1';
+        const LOCAL_REPLY_KEY = 'hogwarts_reply_local_v1';
+        let currentReplyDataUrl = '';
+
+        function getGitHubConfig() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+                return {
+                    owner: (document.getElementById('gh-owner')?.value || saved.owner || '').trim(),
+                    repo: (document.getElementById('gh-repo')?.value || saved.repo || '').trim(),
+                    branch: (document.getElementById('gh-branch')?.value || saved.branch || 'main').trim() || 'main',
+                    path: (document.getElementById('gh-path')?.value || saved.path || 'memories/reply.json').trim() || 'memories/reply.json',
+                    token: (document.getElementById('gh-token')?.value || saved.token || '').trim()
+                };
+            } catch (e) {
+                return { owner: '', repo: '', branch: 'main', path: 'memories/reply.json', token: '' };
+            }
+        }
+
+        function hydrateGitHubConfigInputs() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+                if (saved.owner) document.getElementById('gh-owner').value = saved.owner;
+                if (saved.repo) document.getElementById('gh-repo').value = saved.repo;
+                if (saved.branch) document.getElementById('gh-branch').value = saved.branch;
+                if (saved.path) document.getElementById('gh-path').value = saved.path;
+                if (saved.token) document.getElementById('gh-token').value = saved.token;
+            } catch (e) {}
+        }
+
+        function saveGitHubConfig() {
+            const cfg = getGitHubConfig();
+            localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+            setReplyStatus('✅ 已記住 GitHub 設定（僅保存在此裝置瀏覽器）');
+        }
+
+        function setReplyStatus(msg, isError = false) {
+            const el = document.getElementById('reply-status-msg');
+            if (!el) return;
+            el.textContent = msg;
+            el.style.color = isError ? '#991B1B' : '#1F5C3A';
+        }
+
+        function renderReplyPreview(dataUrl, message, updatedAt) {
+            const img = document.getElementById('reply-photo-preview');
+            const placeholder = document.getElementById('reply-photo-placeholder');
+            const textarea = document.getElementById('reply-message-input');
+            const timeEl = document.getElementById('reply-updated-at');
+
+            if (dataUrl) {
+                currentReplyDataUrl = dataUrl;
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            }
+            if (typeof message === 'string' && textarea) {
+                textarea.value = message;
+            }
+            if (updatedAt && timeEl) {
+                timeEl.textContent = `已儲存：${updatedAt}`;
+            }
+        }
+
+        function compressImageFile(file, maxSize = 1280, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxSize || height > maxSize) {
+                            if (width > height) {
+                                height = Math.round((height * maxSize) / width);
+                                width = maxSize;
+                            } else {
+                                width = Math.round((width * maxSize) / height);
+                                height = maxSize;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = reader.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function bindReplyPhotoInputs() {
+            const ids = ['reply-camera-input', 'reply-gallery-input'];
+            ids.forEach((id) => {
+                const input = document.getElementById(id);
+                if (!input) return;
+                input.addEventListener('change', async (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    setReplyStatus('正在處理照片...');
+                    try {
+                        const dataUrl = await compressImageFile(file);
+                        renderReplyPreview(dataUrl, null, null);
+                        const msg = document.getElementById('reply-message-input')?.value || '';
+                        localStorage.setItem(LOCAL_REPLY_KEY, JSON.stringify({
+                            image: dataUrl,
+                            message: msg,
+                            updatedAt: '本機草稿'
+                        }));
+                        setReplyStatus('📸 已加入照片，記得按下方按鈕上傳到 GitHub');
+                    } catch (err) {
+                        setReplyStatus('照片讀取失敗，請換一張再試', true);
+                    }
+                });
+            });
+        }
+
+        function base64ToUtf8(b64) {
+            const bin = atob(b64.replace(/\n/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        async function loadReplyFromGitHub(showFeedback = false) {
+            const cfg = getGitHubConfig();
+            if (!cfg.owner || !cfg.repo) {
+                if (showFeedback) setReplyStatus('請先在「GitHub 儲存設定」填入 Owner 與 Repo', true);
+                return;
+            }
+            const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}`;
+            const headers = { 'Accept': 'application/vnd.github+json' };
+            if (cfg.token) headers['Authorization'] = `Bearer ${cfg.token}`;
+
+            try {
+                const res = await fetch(url, { headers, cache: 'no-store' });
+                if (res.status === 404) {
+                    if (showFeedback) setReplyStatus('GitHub 上還沒有留下的紀錄，歡迎寫下第一筆！');
+                    return;
+                }
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const json = await res.json();
+                const payload = JSON.parse(base64ToUtf8(json.content || ''));
+                renderReplyPreview(payload.image || '', payload.message || '', payload.updatedAt || '');
+                localStorage.setItem(LOCAL_REPLY_KEY, JSON.stringify(payload));
+                if (showFeedback) setReplyStatus('☁️ 已載入 GitHub 上的合照與留言');
+            } catch (err) {
+                if (showFeedback) setReplyStatus(`讀取 GitHub 失敗（${err.message}）`, true);
+            }
+        }
+
+        async function uploadReplyToGitHub() {
+            const cfg = getGitHubConfig();
+            const message = (document.getElementById('reply-message-input')?.value || '').trim();
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                document.getElementById('github-config-box').open = true;
+                setReplyStatus('請先填寫 GitHub Owner、Repo 與 Token', true);
+                return;
+            }
+            if (!currentReplyDataUrl && !message) {
+                setReplyStatus('請先拍照或寫下一段話再上傳', true);
+                return;
+            }
+
+            const btn = document.getElementById('upload-reply-btn');
+            btn.disabled = true;
+            setReplyStatus('正在上傳到 GitHub...');
+
+            const updatedAt = new Date().toLocaleString('zh-TW', { hour12: false });
+            const payload = {
+                image: currentReplyDataUrl,
+                message,
+                updatedAt
+            };
+
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path}`;
+            const headers = {
+                'Accept': 'application/vnd.github+json',
+                'Authorization': `Bearer ${cfg.token}`,
+                'Content-Type': 'application/json'
+            };
+
+            try {
+                let sha = undefined;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: 'no-store' });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                }
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({
+                        message: `Add Christmas letter reply (${updatedAt})`,
+                        content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+                        branch: cfg.branch,
+                        ...(sha ? { sha } : {})
+                    })
+                });
+                if (!putRes.ok) {
+                    const errText = await putRes.text();
+                    throw new Error(`HTTP ${putRes.status} ${errText.slice(0, 80)}`);
+                }
+
+                localStorage.setItem(LOCAL_REPLY_KEY, JSON.stringify(payload));
+                renderReplyPreview(payload.image, payload.message, payload.updatedAt);
+                setReplyStatus('🎉 已成功儲存到 GitHub！下次開啟都會看到');
+            } catch (err) {
+                setReplyStatus(`上傳失敗：${err.message}`, true);
+            } finally {
+                btn.disabled = false;
+            }
+        }
 
         function switchChapter(chapterNum) {
             const activeClasses = ['bg-[#8B1A1A]', 'text-[#F3E5AB]', 'border-[#D4AF37]', 'shadow-sm'];
@@ -1685,6 +1994,15 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initMagicSky();
+            hydrateGitHubConfigInputs();
+            bindReplyPhotoInputs();
+            try {
+                const localSaved = JSON.parse(localStorage.getItem(LOCAL_REPLY_KEY) || 'null');
+                if (localSaved) {
+                    renderReplyPreview(localSaved.image || '', localSaved.message || '', localSaved.updatedAt || '');
+                }
+            } catch (e) {}
+            loadReplyFromGitHub(false);
         });
     </script>
 </body>
